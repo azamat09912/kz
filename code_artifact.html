@@ -1,0 +1,3025 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Өркениеттер ДНҚ-сы — ҰБТ және Тарих Платформасы</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #060913;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    /* Cosmic Nebula & Grid */
+    .cosmic-bg {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+        #060913;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .glass-card-hover {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.2);
+    }
+    /* 3D Flashcard Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.5rem;
+    }
+    .flip-card-back { transform: rotateY(180deg); }
+
+    /* Karaoke active sentence */
+    .karaoke-active {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.25), rgba(245, 158, 11, 0.2));
+      border-left: 4px solid #38bdf8;
+      padding-left: 12px;
+      border-radius: 6px;
+      color: #ffffff;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #060913; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.25); }
+      50% { box-shadow: 0 0 38px rgba(168, 85, 247, 0.45); }
+    }
+    .reactor-glow { animation: pulseGlow 3s infinite ease-in-out; }
+  </style>
+</head>
+<body class="cosmic-bg min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
+
+  <!-- TOP STICKY NAVIGATION -->
+  <header class="sticky top-0 z-40 glass-card border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Logo -->
+      <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-indigo-500 to-amber-400 p-[2px]">
+          <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center text-xl">
+            🧬
+          </div>
+        </div>
+        <div>
+          <span class="font-black text-base sm:text-lg tracking-tight bg-gradient-to-r from-sky-300 via-white to-amber-300 bg-clip-text text-transparent block leading-tight">
+            ӨРКЕНИЕТТЕР ДНҚ-СЫ
+          </span>
+          <span class="text-[11px] text-slate-400 font-medium hidden sm:block">ҰБТ және Адамзат Жаңалықтары</span>
+        </div>
+      </button>
+
+      <!-- Navigation Pills -->
+      <nav id="mainNav" class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto max-w-full pb-1 sm:pb-0">
+        <button data-tab="home" onclick="switchTab('home')" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-sky-500/20 text-sky-300 border border-sky-400/40">
+          🏠 Басты бет
+        </button>
+        <button data-tab="map" onclick="switchTab('map')" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800/80 transition">
+          🌌 Тарих картасы
+        </button>
+        <button data-tab="flashcards" onclick="switchTab('flashcards')" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800/80 transition">
+          🃏 Флеш-карталар
+        </button>
+        <button data-tab="quiz" onclick="switchTab('quiz')" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800/80 transition">
+          🎯 ҰБТ Квиз
+        </button>
+        <button data-tab="matching" onclick="switchTab('matching')" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800/80 transition">
+          ⚡ Сәйкестендіру
+        </button>
+        <button data-tab="dates" onclick="switchTab('dates')" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800/80 transition">
+          📅 Даталар & Қателер
+        </button>
+        <button data-tab="alchemy" onclick="switchTab('alchemy')" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800/80 transition">
+          ⚗️ Өнертабыс ойыны
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 w-full">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: БАСТЫ БЕТ (HOME)                                   -->
+    <!-- ========================================================= -->
+    <section id="tab-home" class="tab-section max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-10">
+
+      <!-- Hero Section -->
+      <div class="relative overflow-hidden rounded-3xl glass-card p-6 sm:p-10 lg:p-12 border border-sky-500/25">
+        <div class="absolute -right-20 -top-20 w-72 h-72 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-purple-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-4xl space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-bold">
+            ✨ ҰБТ-ға оңай әрі қызықты дайындық платформасы
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.12]">
+            Адамзат тарихы мен ҰБТ деректері — <span class="bg-gradient-to-r from-sky-400 via-purple-400 to-amber-300 bg-clip-text text-transparent">бір ғарыштық желіде!</span>
+          </h1>
+
+          <p class="text-base sm:text-xl text-slate-300 leading-relaxed max-w-3xl">
+            Бұл сайтта сен ежелгі <strong>Ботай мәдениеті</strong> мен <strong>Алтын адамнан</strong> бастап, <strong>Байқоңыр</strong> пен <strong>смартфондарға</strong> дейінгі барлық тарихи жаңалықтардың бір-бірімен қалай байланысқанын көресің. Оқы, караоке-режиммен тыңда, 100 флеш-картамен жатта және 100 сұрақтық ҰБТ квизін тапсыр!
+          </p>
+
+          <!-- Instant Search Bar -->
+          <div class="pt-2 max-w-2xl relative">
+            <label class="block text-xs sm:text-sm font-semibold text-sky-300 mb-2">
+              🔍 Тақырыпты жылдам іздеу (мысалы: Ботай, Алтын адам, Атлах, Байқоңыр, Әл-Фараби):
+            </label>
+            <div class="flex gap-2">
+              <input
+                id="homeSearchInput"
+                type="text"
+                oninput="handleHomeSearch(this.value)"
+                placeholder="Іздегіңіз келетін тақырыпты жазыңыз..."
+                class="w-full px-4 py-3.5 rounded-2xl bg-slate-950/90 border border-slate-700 focus:border-sky-400 focus:outline-none text-base text-white placeholder-slate-500"
+              />
+              <button onclick="switchTab('map')" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-sm sm:text-base whitespace-nowrap shadow-lg shadow-sky-500/25 transition">
+                Картаны ашу 🚀
+              </button>
+            </div>
+            <div id="homeSearchResults" class="hidden mt-2 rounded-2xl bg-slate-950/95 border border-slate-700 divide-y divide-slate-800 overflow-hidden shadow-2xl"></div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="pt-3 flex flex-wrap gap-3">
+            <button onclick="switchTab('map')" class="px-5 py-3 rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-bold text-sm sm:text-base transition">
+              🌌 Жұлдыздар картасына өту
+            </button>
+            <button onclick="switchTab('flashcards')" class="px-5 py-3 rounded-2xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 font-bold text-sm sm:text-base transition">
+              🃏 100 Флеш-картамен жаттау
+            </button>
+            <button onclick="switchTab('quiz')" class="px-5 py-3 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-bold text-sm sm:text-base transition">
+              🎯 ҰБТ Тестін бастау
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Progress Dashboard -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">📊 Сенің жеке оқу үлгерімің</h2>
+            <p class="text-sm sm:text-base text-slate-400">Барлық жетістіктерің осы құрылғыда автоматты түрде сақталады</p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-500/20 to-purple-500/20 border border-amber-400/40 flex items-center gap-2">
+            <span class="text-xl">🏅</span>
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Дәрежең</div>
+              <div id="studentRankBadge" class="text-sm sm:text-base font-black text-amber-300">Жас зерттеуші</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <div class="text-xs sm:text-sm text-slate-400 font-medium">Оқылған тақырыптар</div>
+            <div id="statTopicsRead" class="text-2xl sm:text-3xl font-black text-sky-400 mt-1">0 / 18</div>
+            <div class="w-full h-2 bg-slate-800 rounded-full mt-2.5 overflow-hidden">
+              <div id="barTopicsRead" class="h-full bg-sky-400 transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <div class="text-xs sm:text-sm text-slate-400 font-medium">Жатталған флеш-карта</div>
+            <div id="statFlashLearned" class="text-2xl sm:text-3xl font-black text-purple-400 mt-1">0 / 100</div>
+            <div class="w-full h-2 bg-slate-800 rounded-full mt-2.5 overflow-hidden">
+              <div id="barFlashLearned" class="h-full bg-purple-400 transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <div class="text-xs sm:text-sm text-slate-400 font-medium">Үздік квиз ұпайы</div>
+            <div id="statBestQuiz" class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1">0 ұпай</div>
+            <div class="text-xs text-slate-500 mt-2.5">Дұрыс жауаптар рекорды</div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
+            <div class="text-xs sm:text-sm text-slate-400 font-medium">Ашылған өнертабыстар</div>
+            <div id="statInventions" class="text-2xl sm:text-3xl font-black text-amber-400 mt-1">5 / 20</div>
+            <div class="w-full h-2 bg-slate-800 rounded-full mt-2.5 overflow-hidden">
+              <div id="barInventions" class="h-full bg-amber-400 transition-all duration-500" style="width: 25%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bookmarked Topics -->
+        <div id="homeBookmarksContainer" class="hidden pt-2 border-t border-slate-800">
+          <div class="text-sm font-bold text-amber-300 mb-2">⭐ Таңдаулыға сақталған тақырыптар:</div>
+          <div id="homeBookmarksList" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- 3-Minute Quick UNT Blitz & "Did You Know?" Carousel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Quick Blitz (7 cols) -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5 border border-emerald-500/20">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">⚡ Жылдам жаттығу</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">3-минуттық ҰБТ Блиц-сынақ</h2>
+            </div>
+            <button onclick="initHomeBlitz()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-bold text-sky-300 transition">
+              🔄 Жаңа 5 сұрақ
+            </button>
+          </div>
+
+          <div id="homeBlitzBody" class="space-y-4">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- "Did You Know?" Interactive Carousel (5 cols) -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5 border border-amber-500/20">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs sm:text-sm font-bold">
+              💡 Сіз білесіз бе?
+            </span>
+            <span id="dykCounter" class="text-xs font-bold text-slate-400">1 / 6</span>
+          </div>
+
+          <div id="dykContent" class="space-y-3 my-auto">
+            <div id="dykIcon" class="text-4xl">🐎</div>
+            <h3 id="dykTitle" class="text-lg sm:text-xl font-extrabold text-white leading-snug"></h3>
+            <p id="dykText" class="text-sm sm:text-base text-slate-300 leading-relaxed"></p>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <div class="flex gap-2">
+              <button onclick="prevDyk()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">
+                ← Алдыңғы
+              </button>
+              <button onclick="nextDyk()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">
+                Келесі →
+              </button>
+            </div>
+            <button id="dykOpenNodeBtn" class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-bold text-xs sm:text-sm transition">
+              Картадан көру ↗
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 Golden UNT Facts -->
+      <div class="space-y-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">🏆 ҰБТ-да жиі келетін 8 алтын дерек</h2>
+          <p class="text-sm sm:text-base text-slate-400">Кез келген карточканы басып, толық конспектісін ашуға болады</p>
+        </div>
+
+        <div id="goldenFactsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: ТАРИХ КАРТАСЫ (COSMIC NEURAL NETWORK MAP)          -->
+    <!-- ========================================================= -->
+    <section id="tab-map" class="tab-section hidden relative w-full h-[calc(100vh-64px)] overflow-hidden">
+      <!-- Interactive Canvas -->
+      <canvas id="constellationCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+      <!-- Top Map Controls Overlay -->
+      <div class="absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+        <!-- Era Filter Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto max-w-full pointer-events-auto glass-card p-1.5 rounded-2xl">
+          <button onclick="setEraFilter('all')" data-era="all" class="era-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition">
+            Барлығы (18)
+          </button>
+          <button onclick="setEraFilter('ancient')" data-era="ancient" class="era-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">
+            🔥 Ежелгі дәуір
+          </button>
+          <button onclick="setEraFilter('saka_hun')" data-era="saka_hun" class="era-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">
+            👑 Сақ–Ғұн
+          </button>
+          <button onclick="setEraFilter('turkic')" data-era="turkic" class="era-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">
+            🐺 Түрік дәуірі
+          </button>
+          <button onclick="setEraFilter('modern')" data-era="modern" class="era-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">
+            📚 Жаңа заман
+          </button>
+          <button onclick="setEraFilter('digital')" data-era="digital" class="era-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition">
+            🚀 Қазіргі заман
+          </button>
+        </div>
+
+        <!-- Auto-Tour & Camera Reset -->
+        <div class="flex items-center gap-2 pointer-events-auto">
+          <button id="autoTourBtn" onclick="toggleAutoTour()" class="px-4 py-2 rounded-2xl glass-card border border-amber-400/40 text-amber-300 hover:bg-amber-400/15 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+            <span>🎬</span> <span id="autoTourLabel">Авто-тур</span>
+          </button>
+          <button onclick="resetMapCamera()" class="px-3.5 py-2 rounded-2xl glass-card text-slate-200 hover:text-white font-bold text-xs sm:text-sm transition" title="Картаны ортаға келтіру">
+            🎯 Ортаға
+          </button>
+        </div>
+      </div>
+
+      <!-- Legend Bottom Left -->
+      <div class="absolute bottom-3 left-3 z-20 glass-card px-3.5 py-2 rounded-2xl text-xs text-slate-300 flex flex-wrap items-center gap-3 pointer-events-none">
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Себебі (бұған дейін)</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> Нәтижесі (бұдан кейін)</span>
+        <span class="hidden sm:inline text-slate-400">• Жұлдызды басып толық оқыңыз</span>
+      </div>
+
+      <!-- Rich Star Study Drawer (Right Side / Mobile Bottom Sheet) -->
+      <aside id="starDrawer" class="hidden absolute top-0 right-0 bottom-0 w-full sm:w-[460px] lg:w-[520px] z-30 bg-slate-950/95 backdrop-blur-xl border-l border-slate-800 flex flex-col shadow-2xl">
+        <!-- Drawer Header -->
+        <div class="p-4 sm:p-5 border-b border-slate-800 flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span id="drawerEraBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300">Дәуір</span>
+              <span id="drawerYearBadge" class="text-xs font-bold text-amber-300">Жылы</span>
+            </div>
+            <h2 id="drawerTitle" class="text-xl sm:text-2xl font-black text-white leading-tight">Тақырып атауы</h2>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="drawerBookmarkBtn" onclick="toggleDrawerBookmark()" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-lg transition" title="Таңдаулыға қосу">
+              ☆
+            </button>
+            <button onclick="closeStarDrawer()" class="p-2.5 rounded-xl bg-slate-900 hover:bg-rose-500/20 border border-slate-700 text-slate-300 hover:text-rose-300 font-bold text-sm transition">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Smart Karaoke Reader Toolbar -->
+        <div class="px-4 sm:px-5 py-2.5 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <button id="karaokeToggleBtn" onclick="toggleKaraokeReader()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow transition">
+            <span>📖</span> <span id="karaokeBtnText">Ақылды Караоке-оқу</span>
+          </button>
+          <div class="flex items-center gap-1.5 text-xs">
+            <span class="text-slate-400">Жылдамдық:</span>
+            <button onclick="setKaraokeSpeed(1)" id="speed1Btn" class="px-2 py-1 rounded-lg bg-sky-500/25 text-sky-300 font-bold">1x</button>
+            <button onclick="setKaraokeSpeed(1.3)" id="speed13Btn" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-300 font-bold">1.3x</button>
+          </div>
+        </div>
+
+        <!-- Drawer Scrollable Content -->
+        <div id="drawerScrollBody" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+          <!-- Custom SVG Illustration -->
+          <div id="drawerSvgContainer" class="w-full h-40 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-center overflow-hidden p-3"></div>
+
+          <!-- Full Textbook Summary (Karaoke Sentences) -->
+          <div class="space-y-2.5">
+            <h3 class="text-base sm:text-lg font-extrabold text-sky-300 flex items-center gap-2">
+              📘 Оқулық конспектісі
+            </h3>
+            <div id="drawerSummarySentences" class="space-y-2 text-sm sm:text-base text-slate-200 leading-relaxed"></div>
+          </div>
+
+          <!-- Key Dates Table -->
+          <div class="space-y-2.5">
+            <h3 class="text-base sm:text-lg font-extrabold text-amber-300 flex items-center gap-2">
+              📅 Маңызды жылдар мен даталар
+            </h3>
+            <div id="drawerDatesTable" class="rounded-2xl bg-slate-900/80 border border-slate-800 divide-y divide-slate-800 overflow-hidden"></div>
+          </div>
+
+          <!-- 8+ Concrete UNT Facts -->
+          <div class="space-y-2.5">
+            <h3 class="text-base sm:text-lg font-extrabold text-emerald-300 flex items-center gap-2">
+              🎯 ҰБТ-да жиі келетін нақты деректер
+            </h3>
+            <ul id="drawerUbtFacts" class="space-y-2 text-sm sm:text-base text-slate-200"></ul>
+          </div>
+
+          <!-- Easy Memory Hack -->
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-purple-500/15 to-sky-500/15 border border-purple-400/30 space-y-1">
+            <div class="text-xs sm:text-sm font-extrabold text-purple-300">🧠 Оңай жаттау тәсілі:</div>
+            <p id="drawerMemoryHack" class="text-sm sm:text-base text-white font-medium leading-relaxed"></p>
+          </div>
+
+          <!-- Causal Chain Navigation -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/25 space-y-2">
+              <div class="text-xs font-bold text-amber-300">⬅️ Бұған не себеп болды?</div>
+              <div id="drawerParentsList" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-400/25 space-y-2">
+              <div class="text-xs font-bold text-sky-300">➡️ Бұл неге әкелді?</div>
+              <div id="drawerChildrenList" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drawer Bottom Prev / Next Navigation -->
+        <div class="p-3.5 border-t border-slate-800 bg-slate-900/90 flex items-center justify-between gap-2">
+          <button onclick="navigateNodeStep(-1)" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">
+            ← Алдыңғы жұлдыз
+          </button>
+          <button onclick="navigateNodeStep(1)" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-bold text-sm transition">
+            Келесі жұлдыз →
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: ФЛЕШ-КАРТАЛАР (100 FLASHCARDS ACROSS 5 CHAPTERS)   -->
+    <!-- ========================================================= -->
+    <section id="tab-flashcards" class="tab-section hidden max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+      <div class="text-center space-y-2">
+        <h1 class="text-2xl sm:text-4xl font-black text-white">🃏 100 ҰБТ Флеш-картасы</h1>
+        <p class="text-sm sm:text-base text-slate-300">Карточканы басып аудар, жауабын тексер және «Жаттадым» деп белгіле!</p>
+      </div>
+
+      <!-- 5 Chapter Selector Pills -->
+      <div id="fcChapterPills" class="flex flex-wrap justify-center gap-2">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="glass-card p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+        <div class="text-sm font-bold text-slate-200">
+          Карточка: <span id="fcCurrentIndexText" class="text-sky-400">1 / 20</span>
+        </div>
+        <div class="text-sm font-bold text-emerald-400">
+          Жатталғаны: <span id="fcLearnedCountText">0 / 100</span>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="fcProgressBar" class="h-full bg-gradient-to-r from-sky-400 to-purple-500 transition-all duration-300" style="width: 5%"></div>
+        </div>
+      </div>
+
+      <!-- 3D Flip Card -->
+      <div class="perspective-1000 w-full h-72 sm:h-80 cursor-pointer select-none" onclick="flipFlashcard()">
+        <div id="fcCardInner" class="flip-card-inner">
+          <!-- Front -->
+          <div class="flip-card-front glass-card p-6 sm:p-10 border-2 border-sky-500/30 flex flex-col items-center justify-between text-center shadow-2xl">
+            <div class="w-full flex items-center justify-between text-xs font-bold">
+              <span id="fcCardChapterTag" class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300">1-тарау</span>
+              <span id="fcCardStatusTag" class="text-slate-400">Аудару үшін басыңыз 🔄</span>
+            </div>
+            <div id="fcQuestionText" class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white leading-snug my-auto">
+              Сұрақ жүктелуде...
+            </div>
+            <div class="text-xs text-slate-400">Бос орын (Space) пернесімен де аударуға болады</div>
+          </div>
+
+          <!-- Back -->
+          <div class="flip-card-back bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-6 sm:p-10 border-2 border-amber-400/40 flex flex-col items-center justify-between text-center shadow-2xl">
+            <div class="w-full flex items-center justify-between text-xs font-bold">
+              <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300">✅ Дұрыс жауабы</span>
+              <span class="text-slate-400">Қайта аудару 🔄</span>
+            </div>
+            <div id="fcAnswerText" class="text-lg sm:text-xl lg:text-2xl font-bold text-amber-200 leading-relaxed my-auto">
+              Жауабы...
+            </div>
+            <div id="fcHintText" class="text-xs sm:text-sm text-sky-300 bg-sky-500/10 px-4 py-2 rounded-xl border border-sky-400/20">
+              Есте сақтау кілті
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flashcard Controls -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <button onclick="prevFlashcard()" class="py-3.5 px-4 rounded-2xl glass-card hover:bg-slate-800 text-white font-bold text-sm sm:text-base transition">
+          ← Алдыңғы
+        </button>
+        <button onclick="markFlashcard(false)" class="py-3.5 px-4 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 font-bold text-sm sm:text-base transition">
+          🔄 Қайталау керек
+        </button>
+        <button onclick="markFlashcard(true)" class="py-3.5 px-4 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-bold text-sm sm:text-base transition">
+          ✅ Жаттадым
+        </button>
+        <button onclick="nextFlashcard()" class="py-3.5 px-4 rounded-2xl glass-card hover:bg-slate-800 text-white font-bold text-sm sm:text-base transition">
+          Келесі →
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: ҰБТ КВИЗ (100 QUESTIONS + MARATHON + RANDOM 20)    -->
+    <!-- ========================================================= -->
+    <section id="tab-quiz" class="tab-section hidden max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+      <!-- Quiz Setup Screen -->
+      <div id="quizSetupView" class="space-y-6">
+        <div class="text-center space-y-2">
+          <h1 class="text-2xl sm:text-4xl font-black text-white">🎯 100 Сұрақтық ҰБТ Квизі</h1>
+          <p class="text-sm sm:text-base text-slate-300">Тарауды таңда немесе 100 сұрақтық үлкен ҰБТ Марафонын тапсыр!</p>
+        </div>
+
+        <!-- Special Marathon & Random Modes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button onclick="startQuizMode('random20')" class="p-6 rounded-3xl bg-gradient-to-br from-sky-500/20 to-indigo-600/20 border border-sky-400/40 hover:border-sky-300 text-left space-y-2 transition group">
+            <div class="text-3xl">⚡</div>
+            <h3 class="text-lg sm:text-xl font-black text-white group-hover:text-sky-300 transition">Кездейсоқ 20 сұрақ</h3>
+            <p class="text-sm text-slate-300">Барлық 5 тараудан аралас келетін жылдам ҰБТ нұсқасы.</p>
+          </button>
+
+          <button onclick="startQuizMode('marathon100')" class="p-6 rounded-3xl bg-gradient-to-br from-amber-500/20 to-purple-600/20 border border-amber-400/40 hover:border-amber-300 text-left space-y-2 transition group">
+            <div class="text-3xl">🏆</div>
+            <h3 class="text-lg sm:text-xl font-black text-white group-hover:text-amber-300 transition">100 сұрақтық ҰБТ Марафоны</h3>
+            <p class="text-sm text-slate-300">Барлық 100 сұрақты қатарынан шешіп, нағыз чемпион атан!</p>
+          </button>
+        </div>
+
+        <!-- 5 Individual Chapters -->
+        <div class="space-y-3">
+          <h2 class="text-lg font-extrabold text-slate-200">📚 Тараулар бойынша (әрқайсысында 20 сұрақ):</h2>
+          <div id="quizChaptersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Quiz Screen -->
+      <div id="quizActiveView" class="hidden glass-card rounded-3xl p-6 sm:p-8 space-y-6 border border-sky-500/30">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+          <div>
+            <span id="quizModeTitle" class="text-xs font-bold uppercase tracking-wider text-sky-400">Тарау</span>
+            <div class="text-base sm:text-lg font-extrabold text-white">
+              Сұрақ <span id="quizQuestionNum">1</span> / <span id="quizTotalNum">20</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 font-bold text-sm">
+              Ұпай: <span id="quizScoreText">0</span>
+            </span>
+            <button onclick="exitQuizToMenu()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">
+              Шығу ✕
+            </button>
+          </div>
+        </div>
+
+        <h2 id="quizQuestionText" class="text-lg sm:text-2xl font-extrabold text-white leading-snug">
+          Сұрақ...
+        </h2>
+
+        <div id="quizOptionsContainer" class="space-y-3">
+          <!-- Options rendered by JS -->
+        </div>
+
+        <!-- Explanation Box -->
+        <div id="quizExplanationBox" class="hidden p-4 rounded-2xl bg-slate-900 border border-slate-700 space-y-1.5">
+          <div id="quizFeedbackTitle" class="font-extrabold text-base"></div>
+          <p id="quizExplanationText" class="text-sm sm:text-base text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <div class="flex justify-end">
+          <button id="quizNextBtn" onclick="nextQuizQuestion()" class="hidden px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-base shadow-lg transition">
+            Келесі сұрақ →
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Result Screen -->
+      <div id="quizResultView" class="hidden glass-card rounded-3xl p-8 text-center space-y-5 border border-amber-400/30">
+        <div class="text-5xl">🎉</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">Тест аяқталды!</h2>
+        <div id="quizFinalScoreBig" class="text-4xl sm:text-5xl font-black text-amber-300">18 / 20</div>
+        <p id="quizResultComment" class="text-base sm:text-lg text-slate-300 max-w-lg mx-auto"></p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button onclick="exitQuizToMenu()" class="px-6 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-base transition">
+            Басқа тарау таңдау
+          </button>
+          <button onclick="switchTab('dates')" class="px-6 py-3 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-200 font-bold text-base transition">
+            📕 Қателер дәптерін көру
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: СӘЙКЕСТЕНДІРУ ОЙЫНЫ (MATCHING GAME)                -->
+    <!-- ========================================================= -->
+    <section id="tab-matching" class="tab-section hidden max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black text-white">⚡ ҰБТ Сәйкестендіру Ойыны</h1>
+          <p class="text-sm sm:text-base text-slate-300">Сол жақтағы оқиғаны таңдап, оң жақтан дұрыс жылын немесе дерегін қос!</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="px-4 py-2 rounded-2xl glass-card text-sm font-bold text-amber-300">
+            ⏱️ Уақыт: <span id="matchTimer">0</span> сек
+          </div>
+          <button onclick="initMatchingGame()" class="px-4 py-2 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition">
+            🔄 Жаңа ойын
+          </button>
+        </div>
+      </div>
+
+      <!-- Chapter Filter for Matching -->
+      <div id="matchChapterPills" class="flex flex-wrap gap-2"></div>
+
+      <!-- Matching Board -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        <div class="space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-400 px-1">1. Оқиға немесе Тұлға</div>
+          <div id="matchLeftCol" class="space-y-2.5"></div>
+        </div>
+        <div class="space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-400 px-1">2. Дұрыс жылы немесе Дерегі</div>
+          <div id="matchRightCol" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div id="matchVictoryBanner" class="hidden p-6 rounded-3xl bg-emerald-500/15 border border-emerald-400/40 text-center space-y-3">
+        <div class="text-4xl">🏆</div>
+        <h3 class="text-xl font-black text-emerald-300">Тамаша! Барлық жұпты дұрыс таптыңыз!</h3>
+        <p id="matchVictoryText" class="text-sm sm:text-base text-slate-200"></p>
+        <button onclick="initMatchingGame()" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-sm">
+          Келесі деңгей →
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: ДАТАЛАР & ҚАТЕЛЕР ДӘПТЕРІ                          -->
+    <!-- ========================================================= -->
+    <section id="tab-dates" class="tab-section hidden max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+      <!-- Two Sub-Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <div class="flex gap-2">
+          <button id="subTabDatesBtn" onclick="switchDatesSubTab('chronology')" class="px-4 py-2.5 rounded-2xl bg-sky-500 text-slate-950 font-extrabold text-sm sm:text-base transition">
+            📅 Маңызды даталар (Хронология)
+          </button>
+          <button id="subTabMistakesBtn" onclick="switchDatesSubTab('mistakes')" class="px-4 py-2.5 rounded-2xl glass-card text-slate-200 font-bold text-sm sm:text-base transition">
+            📕 Қателер дәптері (<span id="mistakeCountBadge">0</span>)
+          </button>
+        </div>
+
+        <button id="toggleHideDatesBtn" onclick="toggleHideDatesMode()" class="px-4 py-2.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-bold text-sm transition">
+          🙈 Жылдарды жасыру (Өзіңді тексер)
+        </button>
+      </div>
+
+      <!-- Sub-view 1: Chronology Table -->
+      <div id="chronologySubView" class="space-y-4">
+        <input
+          type="text"
+          oninput="renderChronologyTable(this.value)"
+          placeholder="🔍 Жылды немесе оқиғаны іздеу (мысалы: 1465, Ботай, 751, 1991)..."
+          class="w-full px-4 py-3 rounded-2xl bg-slate-950/90 border border-slate-800 focus:border-sky-400 focus:outline-none text-base text-white"
+        />
+        <div id="chronologyList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Sub-view 2: Mistake Notebook -->
+      <div id="mistakesSubView" class="hidden space-y-4">
+        <div class="glass-card p-5 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-white">📕 Қатемен жұмыс дәптері</h2>
+            <p class="text-sm text-slate-400">Квиз кезінде қателескен сұрақтарың осында жиналады. Түсінген соң өшіріп тастауға болады.</p>
+          </div>
+          <button onclick="clearAllMistakes()" class="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs sm:text-sm font-bold">
+            Барлығын тазалау
+          </button>
+        </div>
+        <div id="mistakesListContainer" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 7: ӨНЕРТАБЫС ОЙЫНЫ (ALCHEMY INVENTION LAB)            -->
+    <!-- ========================================================= -->
+    <section id="tab-alchemy" class="tab-section hidden max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black text-white">⚗️ Өнертабыс Зертханасы («Уақыт сынағы»)</h1>
+          <p class="text-sm sm:text-base text-slate-300">Екі элементті біріктіріп, жаңа тарихи дәуір мен өнертабыс аш! (20 жаңалық)</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="px-4 py-2 rounded-2xl glass-card text-sm font-extrabold text-amber-300">
+            Ашылды: <span id="alchemyScoreBadge">5 / 20</span>
+          </div>
+          <button onclick="showAlchemyHint()" class="px-4 py-2 rounded-2xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 font-bold text-sm transition">
+            💡 Көмек (Идея)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Inventory (5 cols) -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-sky-300">📦 Қолда бар элементтер (таңдаңыз):</h3>
+          <div id="alchemyInventory" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5 max-h-[430px] overflow-y-auto pr-1">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Center Reactor (4 cols) -->
+        <div class="lg:col-span-4 glass-card rounded-3xl p-6 flex flex-col items-center justify-between text-center space-y-5 reactor-glow border border-sky-500/30">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-400">⚛️ Синтез реакторы</div>
+
+          <div class="flex items-center justify-center gap-3 w-full">
+            <button id="slotA" onclick="clearSlot('A')" class="w-28 h-28 rounded-2xl bg-slate-900/90 border-2 border-dashed border-slate-700 hover:border-sky-400 flex flex-col items-center justify-center p-2 transition">
+              <span class="text-2xl text-slate-600">+</span>
+              <span class="text-xs text-slate-500 mt-1">1-элемент</span>
+            </button>
+            <span class="text-2xl font-black text-amber-400">+</span>
+            <button id="slotB" onclick="clearSlot('B')" class="w-28 h-28 rounded-2xl bg-slate-900/90 border-2 border-dashed border-slate-700 hover:border-purple-400 flex flex-col items-center justify-center p-2 transition">
+              <span class="text-2xl text-slate-600">+</span>
+              <span class="text-xs text-slate-500 mt-1">2-элемент</span>
+            </button>
+          </div>
+
+          <button onclick="combineElements()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 hover:from-sky-400 hover:to-purple-500 text-white font-black text-base shadow-lg transition">
+            ✨ Біріктіру
+          </button>
+
+          <div id="alchemyMessage" class="text-sm text-slate-300 min-h-[48px] flex items-center justify-center">
+            Сол жақтан 2 элементті басып таңдаңыз
+          </div>
+        </div>
+
+        <!-- Right Discovery Log (3 cols) -->
+        <div class="lg:col-span-3 glass-card rounded-3xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-amber-300">📜 Ашылған жаңалықтар</h3>
+          <div id="alchemyLogList" class="space-y-2 max-h-[430px] overflow-y-auto pr-1 text-xs sm:text-sm">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-2xl bg-slate-900/95 border border-sky-400/50 text-white text-sm font-semibold shadow-2xl"></div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION DATA & LOGIC                       -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. 18 RICH HISTORICAL & TECHNOLOGICAL NODES
+    // ---------------------------------------------------------
+    const NODES = [
+      {
+        id: 'fire',
+        title: 'Отты игеру',
+        era: 'ancient',
+        eraLabel: 'Ежелгі дәуір',
+        year: 'б.з.б. 400–300 мың ж.',
+        icon: '🔥',
+        x: 110, y: 260,
+        parents: [],
+        children: ['botai', 'saka'],
+        summary: [
+          'Алғашқы адамдар табиғи отты (найзағайдан тұтанған) сөндірмей сақтап, кейін тас пен ағашты үйкелеу арқылы от жағуды үйренді.',
+          'От адамдарды суықтан және жыртқыш аңдардан қорғады, тамақты пісіріп жеуге мүмкіндік берді.',
+          'Отты игеру кейін қыш ыдыс күйдіру мен металл қорытуға (қола, темір) жол ашты.'
+        ],
+        dates: [
+          { year: 'б.з.б. 2,6 млн – 12 мың ж.', event: 'Палеолит (Ежелгі тас дәуірі)' },
+          { year: 'б.з.б. 400 мың ж.', event: 'Адамдардың отты тұрақты пайдалана бастауы' }
+        ],
+        ubtFacts: [
+          'Қазақстандағы ең ежелгі адам тұрақтары Қаратау жотасында (Бөріқазған, Тәңірқазған) табылған.',
+          'Отты пайдалану палеолит дәуірінің орта кезеңінде (Мустье) кең тарады.',
+          'Ежелгі адамдар үңгірлерде от жағып, жылынып, еңбек құралдарын жетілдірді.'
+        ],
+        memoryHack: 'От = Палеолит + Қаратау (Бөріқазған, Тәңірқазған) + Металлургияның бастауы.',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><circle cx="120" cy="70" r="42" fill="#f97316" opacity="0.2"/><path d="M120 20 C145 55 150 85 120 102 C90 85 95 55 120 20 Z" fill="#f97316"/><path d="M120 42 C135 65 138 85 120 98 C102 85 105 65 120 42 Z" fill="#facc15"/><rect x="85" y="98" width="70" height="8" rx="4" fill="#78350f"/></svg>`
+      },
+      {
+        id: 'botai',
+        title: 'Ботай мәдениеті (Жылқы)',
+        era: 'ancient',
+        eraLabel: 'Ежелгі дәуір',
+        year: 'б.з.б. 3700–3100 жж.',
+        icon: '🐎',
+        x: 240, y: 140,
+        parents: ['fire'],
+        children: ['saka', 'huns', 'silk_road'],
+        summary: [
+          'Солтүстік Қазақстан аумағындағы Ботай қонысында адамзат тарихында ең алғаш рет жабайы жылқы қолға үйретілді.',
+          'Бұл жаңалық көлік қатынасын түбегейлі өзгертіп, алыс қашықтықтарды жылдам бағындыруға жол ашты.',
+          'Ботайлықтар қымыз дайындауды және сүйектен, тастан құралдар жасауды меңгерген.'
+        ],
+        dates: [
+          { year: 'б.з.б. IV–III мыңж.', event: 'Энеолит (Мыс-тас дәуірі)' },
+          { year: 'б.з.б. 3700–3100 жж.', event: 'Ботай мәдениетінің өркендеу кезеңі' },
+          { year: '1980 жыл', event: 'Археолог Виктор Зайберттің Ботай қонысын ашуы' }
+        ],
+        ubtFacts: [
+          'Ботай мәдениеті Солтүстік Қазақстан облысы Айыртау ауданында орналасқан.',
+          'Қоныстан 158 тұрғын үй орны және 130 мыңнан астам жылқы сүйегі табылды.',
+          'Зерттеуші ғалым — археолог Виктор Зайберт.',
+          'Энеолит дәуірінде алғашқы мыс құралдар мен жылқы шаруашылығы қатар дамыды.'
+        ],
+        memoryHack: 'Ботай = Энеолит + Солтүстік Қазақстан + Виктор Зайберт + 158 үй + Жылқы!',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><rect x="20" y="92" width="200" height="4" rx="2" fill="#38bdf8" opacity="0.4"/><path d="M85 88 L92 60 L125 58 L142 36 L154 42 L144 58 L148 88 M95 65 L80 78 M125 58 L130 88" stroke="#fbbf24" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="147" cy="39" r="3" fill="#fff"/></svg>`
+      },
+      {
+        id: 'saka',
+        title: 'Сақ дәуірі мен Алтын адам',
+        era: 'saka_hun',
+        eraLabel: 'Сақ–Ғұн дәуірі',
+        year: 'б.з.б. VIII–III ғғ.',
+        icon: '👑',
+        x: 380, y: 270,
+        parents: ['fire', 'botai'],
+        children: ['huns', 'turkic'],
+        summary: [
+          'Ерте темір дәуірінде Қазақстан жерін мекендеген сақ тайпалары жоғары деңгейдегі металлургия мен «аң стилі» өнерін қалыптастырды.',
+          '1969 жылы Есік қорғанынан табылған «Алтын адам» сақтардың мемлекеттік деңгейде дамығанын және өз жазуы болғанын дәлелдеді.',
+          'Сақтар парсы патшалары Кир мен Дарийге қарсы ерлікпен күресіп, тәуелсіздігін қорғады.'
+        ],
+        dates: [
+          { year: 'б.з.б. 530 жыл', event: 'Томирис патшайымның парсы патшасы Кирді жеңуі' },
+          { year: 'б.з.б. 519–518 жж.', event: 'I Дарийдің сақтарға жорығы және Шырақ ерлігі' },
+          { year: '1969 жыл', event: 'Кемел Ақышевтің Есік қорғанынан «Алтын адамды» табуы' }
+        ],
+        ubtFacts: [
+          'Есік қорғанынан 4000-нан астам алтын әшекей мен 26 таңбалы жазуы бар күміс тостаған табылды.',
+          'Сақтар 3 топқа бөлінді: Тиграхауда (шошақ бөріктілер), Парадарайа (теңіздің арғы жағындағылар), Хаомаварга (хаома сусынын дайындаушылар).',
+          'Геродот сақтарды «Азиялық скифтер» деп атаған.'
+        ],
+        memoryHack: 'Есік қорғаны = 1969 ж. + Кемел Ақышев + 26 таңбалы күміс тостаған!',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><polygon points="120,18 134,52 170,55 142,78 150,110 120,92 90,110 98,78 70,55 106,52" fill="#fbbf24" opacity="0.85"/><circle cx="120" cy="65" r="14" fill="#0f172a"/></svg>`
+      },
+      {
+        id: 'huns',
+        title: 'Ғұндар державасы',
+        era: 'saka_hun',
+        eraLabel: 'Сақ–Ғұн дәуірі',
+        year: 'б.з.б. 209 ж. – б.з. V ғ.',
+        icon: '🏹',
+        x: 520, y: 150,
+        parents: ['botai', 'saka'],
+        children: ['turkic', 'silk_road'],
+        summary: [
+          'Б.з.б. 209 жылы Мөде шаньюй 24 руды біріктіріп, қуатты Ғұн мемлекетін құрды.',
+          'Ғұндардың батысқа жылжуы Еуразиядағы «Халықтардың ұлы қоныс аударуына» түрткі болды.',
+          'V ғасырда Еділ (Аттила) бастаған ғұндар Еуропа тарихына үлкен әсер етті.'
+        ],
+        dates: [
+          { year: 'б.з.б. 209 жыл', event: 'Мөде шаньюйдің Ғұн державасын құруы' },
+          { year: 'б.з. 93 жыл', event: 'Ғұндардың батысқа қарай екінші толқынмен қоныс аударуы' },
+          { year: '451 жыл', event: 'Еділ (Аттила) бастаған Каталаун шайқасы' }
+        ],
+        ubtFacts: [
+          'Ғұн билеушісінің лауазымы — «Шаньюй».',
+          'Ғұндар күрделі құрама садақ пен үзеңгіні жетілдіріп, атты әскер тактикасын дамытты.',
+          'Еділ (Аттила) 445–453 жылдары Ғұн империясын билеп, Батыс Рим империясына жорық жасады.'
+        ],
+        memoryHack: 'Ғұндар = Б.з.б. 209 ж. Мөде шаньюй + Еділ (Аттила) + Ұлы қоныс аудару.',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><path d="M80 25 Q145 60 80 95" stroke="#38bdf8" stroke-width="4" fill="none"/><line x1="80" y1="25" x2="80" y2="95" stroke="#94a3b8" stroke-width="1.5"/><line x1="65" y1="60" x2="175" y2="60" stroke="#fbbf24" stroke-width="3"/><polygon points="182,60 168,53 168,67" fill="#fbbf24"/></svg>`
+      },
+      {
+        id: 'turkic',
+        title: 'Түрік қағанаты',
+        era: 'turkic',
+        eraLabel: 'Түрік дәуірі',
+        year: '552–603 жж.',
+        icon: '🐺',
+        x: 660, y: 270,
+        parents: ['saka', 'huns'],
+        children: ['atlakh', 'farabi', 'kazakh_khanate'],
+        summary: [
+          '552 жылы Бумын қаған жужандарды талқандап, Алтайдан Қара теңізге дейінгі алып Түрік қағанатын құрды.',
+          'Түркілер темір өндіру мен көне түркі руна жазуын («Күлтегін», «Тоныкөк» жырлары) бүкіл далаға таратты.',
+          '603 жылы қағанат Батыс және Шығыс Түрік қағанаттары болып екіге бөлінді.'
+        ],
+        dates: [
+          { year: '552 жыл', event: 'Бумын қағанның Түрік қағанатын құруы' },
+          { year: '568 жыл', event: 'Иштеми қағанның Византиямен дипломатиялық одақ құруы' },
+          { year: '603 жыл', event: 'Түрік қағанатының Батыс және Шығыс болып бөлінуі' }
+        ],
+        ubtFacts: [
+          '«Түрік» этнонимі алғаш рет 542 жылы Қытай деректерінде кездеседі.',
+          'Батыс Түрік қағанатының астанасы — Суяб қаласы (Шу өзені бойында).',
+          'Көне түркі руна жазуы 38 әріптен тұрған.'
+        ],
+        memoryHack: 'Түрік қағанаты = 552 ж. Бумын + 603 ж. екіге бөлінді + Суяб астанасы.',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><circle cx="120" cy="60" r="40" stroke="#38bdf8" stroke-width="3" fill="rgba(56,189,248,0.1)"/><path d="M100 72 L108 42 L120 54 L132 42 L140 72 Z" fill="#fbbf24"/></svg>`
+      },
+      {
+        id: 'silk_road',
+        title: 'Ұлы Жібек жолы',
+        era: 'turkic',
+        eraLabel: 'Түрік дәуірі',
+        year: 'б.з.б. II ғ. – XV ғ.',
+        icon: '🐪',
+        x: 680, y: 110,
+        parents: ['botai', 'huns'],
+        children: ['atlakh', 'farabi', 'printing'],
+        summary: [
+          'Қытайдан басталып, Қазақстан мен Орталық Азия арқылы Еуропаға жеткен халықаралық сауда және мәдениет жолы.',
+          'Ұлы Жібек жолының бойында Отырар, Тараз, Испиджаб (Сайрам), Түркістан (Ясы) сияқты ірі қалалар гүлденді.',
+          'Бұл жолмен тек жібек пен тауарлар ғана емес, ғылым, жазу, қағаз жасау және жаңа технологиялар таралды.'
+        ],
+        dates: [
+          { year: 'б.з.б. 138 жыл', event: 'Қытай елшісі Чжан Цяньның Батысқа сапары (жолдың ашылуы)' },
+          { year: '568 жыл', event: 'Түріктер мен Византияның Жібек жолы саудасын дамытуы' }
+        ],
+        ubtFacts: [
+          'Қазақстандағы Жібек жолының басты қақпасы — Жетісу өңірі.',
+          'Отырар, Тараз, Испиджаб, Сығанақ — сауда мен қолөнер орталықтары.',
+          'Теңіз жолдарының ашылуына байланысты XV ғасырда Жібек жолы әлсіреді.'
+        ],
+        memoryHack: 'Ұлы Жібек жолы = Б.з.б. II ғ. + Жетісу қақпасы + Отырар, Тараз, Түркістан.',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><path d="M25 85 Q80 35 125 65 T215 45" stroke="#fbbf24" stroke-width="4" stroke-dasharray="8 6" fill="none"/><circle cx="45" cy="70" r="6" fill="#38bdf8"/><circle cx="125" cy="65" r="6" fill="#a855f7"/><circle cx="200" cy="48" r="6" fill="#34d399"/></svg>`
+      },
+      {
+        id: 'atlakh',
+        title: 'Атлах шайқасы және Қағаз',
+        era: 'turkic',
+        eraLabel: 'Түрік дәуірі',
+        year: '751 жыл',
+        icon: '📄',
+        x: 820, y: 210,
+        parents: ['turkic', 'silk_road'],
+        children: ['farabi', 'printing'],
+        summary: [
+          '751 жылы шілде айында Тараз маңындағы Атлах қаласы түбінде арабтар мен қарлұқтар бірігіп, Қытайдың Тан империясы әскерін жеңді.',
+          'Осы жеңістен кейін Қытай әскерлері Жетісудан біржола кетті және түркі халықтары арасында ислам мәдениеті тарай бастады.',
+          'Тұтқынға түскен қытай шеберлері арқылы қағаз жасау құпиясы Самарқанд пен Отырарға, кейін бүкіл Еуропаға жетті!'
+        ],
+        dates: [
+          { year: '751 жыл шілде', event: 'Тараз түбіндегі тарихи Атлах шайқасы' },
+          { year: '756 жыл', event: 'Жетісуда Қарлұқ қағанатының құрылуы' }
+        ],
+        ubtFacts: [
+          'Атлах шайқасы 5 күнге созылды, шешуші сәтте қарлұқтар арабтар жағына шықты.',
+          'Араб қолбасшысы — Зияд ибн Салих.',
+          'Қағаз өндірісінің Орталық Азияға өтуі кітапханалар мен ғылымның дамуына серпін берді.'
+        ],
+        memoryHack: 'Атлах = 751 ж. + Тараз маңы + Арабтар мен Қарлұқтар жеңісі + Қағаз жасау!',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><rect x="70" y="20" width="100" height="80" rx="8" fill="#f8fafc" stroke="#38bdf8" stroke-width="3"/><line x1="88" y1="42" x2="152" y2="42" stroke="#64748b" stroke-width="3"/><line x1="88" y1="58" x2="152" y2="58" stroke="#64748b" stroke-width="3"/><line x1="88" y1="74" x2="132" y2="74" stroke="#f59e0b" stroke-width="3"/></svg>`
+      },
+      {
+        id: 'farabi',
+        title: 'Әбу Насыр әл-Фараби',
+        era: 'turkic',
+        eraLabel: 'Түрік дәуірі',
+        year: '870–950 жж.',
+        icon: '🔭',
+        x: 960, y: 120,
+        parents: ['turkic', 'silk_road', 'atlakh'],
+        children: ['printing', 'kazakh_khanate'],
+        summary: [
+          'Отырар (Фараб) қаласында дүниеге келген ұлы ойшыл, математик, астроном және музыка зерттеушісі.',
+          'Аристотель еңбектеріне терең түсініктеме жазғаны үшін әлем ғылымында «Екінші ұстаз» атанды.',
+          'Ол 150-ге жуық ғылыми трактат жазып, Шығыс пен Батыс Ренессансына көпір болды.'
+        ],
+        dates: [
+          { year: '870 жыл', event: 'Отырар қаласында Әл-Фарабидің дүниеге келуі' },
+          { year: '950 жыл', event: 'Дамаск қаласында дүниеден өтуі' }
+        ],
+        ubtFacts: [
+          'Әйгілі еңбектері: «Қайырымды қала тұрғындарының көзқарастары», «Музыканың ұлы кітабы», «Ғылымдардың шығуы».',
+          'Отырар кітапханасы әлемдегі ең бай кітапханалардың бірі болған.',
+          'Қараханидтер дәуірінде Жүсіп Баласағұни («Құтты білік») мен Махмұд Қашқари («Диуани лұғат ат-түрік») еңбектері жазылды.'
+        ],
+        memoryHack: 'Әл-Фараби = 870 ж. Отырар + «Екінші ұстаз» + «Қайырымды қала тұрғындары».',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><circle cx="120" cy="60" r="36" stroke="#a855f7" stroke-width="2.5" fill="none"/><polygon points="120,24 152,78 88,78" stroke="#fbbf24" stroke-width="2" fill="none"/><circle cx="120" cy="60" r="6" fill="#38bdf8"/></svg>`
+      },
+      {
+        id: 'printing',
+        title: 'Кітап басу станогы',
+        era: 'modern',
+        eraLabel: 'Жаңа заман',
+        year: '1440 жыл',
+        icon: '📚',
+        x: 1110, y: 200,
+        parents: ['atlakh', 'farabi', 'silk_road'],
+        children: ['kazakh_khanate', 'shokan', 'alash'],
+        summary: [
+          '1440 жылы Иоганн Гутенберг жылжымалы металл әріптермен кітап басу станогын ойлап тапты.',
+          'Бұған дейін кітаптар қолмен көшіріліп, өте қымбат болса, баспа станогы білім мен ғылымды миллиондаған адамға қолжетімді етті.',
+          'Қағаз жасау (Атлах шайқасынан кейін тараған) мен баспа станогының қосылуы адамзат білімін еселеп арттырды.'
+        ],
+        dates: [
+          { year: '1440 жыл', event: 'Иоганн Гутенбергтің кітап басу станогын жасауы' },
+          { year: '1913 жыл', event: 'Ахмет Байтұрсынұлының «Қазақ» газетін басып шығаруы' }
+        ],
+        ubtFacts: [
+          'Кітап басу өнері Еуропада ғылыми төңкеріс пен жаңа ашылуларға серпін берді.',
+          'Қазақ даласында алғашқы баспаханалар ХІХ ғасырда Орынбор, Орал, Семей қалаларында жұмыс істеді.',
+          '1870 жылы Ташкентте тұңғыш қазақ тіліндегі «Түркістан уәлаятының газеті» жарық көрді.'
+        ],
+        memoryHack: 'Кітап басу = 1440 ж. Гутенберг + Қағаз өндірісінің жемісі.',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><rect x="65" y="28" width="52" height="64" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/><rect x="123" y="28" width="52" height="64" rx="4" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/><line x1="120" y1="28" x2="120" y2="92" stroke="#fff" stroke-width="2"/></svg>`
+      },
+      {
+        id: 'kazakh_khanate',
+        title: 'Қазақ хандығының құрылуы',
+        era: 'modern',
+        eraLabel: 'Жаңа заман',
+        year: '1465 жыл',
+        icon: '🇰🇿',
+        x: 1120, y: 340,
+        parents: ['turkic', 'farabi'],
+        children: ['shokan', 'alash'],
+        summary: [
+          '1465 жылы Керей мен Жәнібек сұлтандар Әбілқайыр хандығынан бөлініп, Шу мен Талас өзендері бойындағы Қозыбасы жерінде Қазақ хандығын құрды.',
+          'Қазақ хандығының құрылуы қазақ халқының этникалық бірігуін аяқтап, ұлттық мемлекеттіліктің негізін қалады.',
+          'Қасым хан тұсында хандық халқы 1 миллионға жетіп, «Қасым ханның қасқа жолы» заңдар жинағы қабылданды.'
+        ],
+        dates: [
+          { year: '1465 жыл', event: 'Керей мен Жәнібектің Қазақ хандығын құруы (Қозыбасы)' },
+          { year: '1511–1518 жж.', event: 'Қасым ханның билік құруы, аумақтың кеңеюі' },
+          { year: '1680–1715 жж.', event: 'Тәуке хан тұсында «Жеті жарғы» заңдарының қабылдануы' }
+        ],
+        ubtFacts: [
+          'Қазақ хандығының алғашқы ханы — Керей хан.',
+          'Моғолстан ханы Есенбұға Керей мен Жәнібекке Шу мен Талас алқабын бөліп берді.',
+          'Тарихшы Мұхаммед Хайдар Дулати «Тарих-и Рашиди» еңбегінде хандықтың құрылған жылын 1465–1466 жж. деп көрсетті.'
+        ],
+        memoryHack: 'Қазақ хандығы = 1465 ж. + Қозыбасы + Керей мен Жәнібек + «Тарих-и Рашиди».',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><circle cx="120" cy="60" r="34" fill="#0284c7" opacity="0.25" stroke="#38bdf8" stroke-width="3"/><circle cx="120" cy="60" r="16" stroke="#fbbf24" stroke-width="3" fill="none"/><line x1="108" y1="50" x2="132" y2="70" stroke="#fbbf24" stroke-width="2"/><line x1="132" y1="50" x2="108" y2="70" stroke="#fbbf24" stroke-width="2"/></svg>`
+      },
+      {
+        id: 'shokan',
+        title: 'Шоқан, Ыбырай және Абай',
+        era: 'modern',
+        eraLabel: 'Жаңа заман',
+        year: 'XIX ғасыр',
+        icon: '🖋️',
+        x: 1280, y: 260,
+        parents: ['printing', 'kazakh_khanate'],
+        children: ['alash', 'electricity'],
+        summary: [
+          'XIX ғасырда қазақтың үш алып ағартушысы — Шоқан Уәлиханов, Ыбырай Алтынсарин және Абай Құнанбайұлы қазақ ғылымы мен әдебиетін жаңа деңгейге көтерді.',
+          'Шоқан Қашқарияға сапар шегіп, әлемдік географияға үлес қосты; Ыбырай тұңғыш қазақ мектептерін ашты; Абай қазақ жазба әдебиетінің негізін қалады.'
+        ],
+        dates: [
+          { year: '1835–1865 жж.', event: 'Шоқан Уәлихановтың өмір сүрген жылдары (1858–1859 Қашқария сапары)' },
+          { year: '1864 жыл', event: 'Ыбырай Алтынсариннің Торғайда тұңғыш қазақ мектебін ашуы' },
+          { year: '1845–1904 жж.', event: 'Ұлы ақын, ойшыл Абай Құнанбайұлының өмір сүрген жылдары' }
+        ],
+        ubtFacts: [
+          'Шоқан Уәлиханов «Манас» жырын алғаш рет қағазға түсіріп, ғылыми айналымға енгізді.',
+          'Ыбырай Алтынсарин «Қазақ хрестоматиясы» оқулығын жазды.',
+          'Абай Құнанбайұлы 45 «Қара сөз» жазып, білім мен ғылымды игеруге шақырды.'
+        ],
+        memoryHack: 'XIX ғ. үш бәйтерегі: Шоқан (ғылым), Ыбырай (мектеп), Абай (әдебиет).',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><path d="M85 88 L145 28 L158 41 L98 101 Z" fill="#fbbf24"/><circle cx="75" cy="95" r="5" fill="#38bdf8"/></svg>`
+      },
+      {
+        id: 'alash',
+        title: 'Алаш қозғалысы және Автономия',
+        era: 'modern',
+        eraLabel: 'Жаңа заман',
+        year: '1917 жыл',
+        icon: '🏛️',
+        x: 1430, y: 340,
+        parents: ['printing', 'kazakh_khanate', 'shokan'],
+        children: ['space_baikonur', 'internet'],
+        summary: [
+          'XX ғасырдың басында Әлихан Бөкейхан, Ахмет Байтұрсынұлы, Міржақып Дулатұлы бастаған қазақ зиялылары «Алаш» партиясы мен Алашорда үкіметін құрды.',
+          'Олар қазақ жерінің тұтастығын сақтап, заманауи білім, ғылым және баспасөз арқылы ұлтты жаңғыртуды мақсат етті.'
+        ],
+        dates: [
+          { year: '1913–1918 жж.', event: 'Орынборда «Қазақ» газетінің жарық көруі' },
+          { year: '1917 ж. шілде', event: 'I Жалпықазақ съезі — «Алаш» партиясының құрылуы' },
+          { year: '1917 ж. желтоқсан', event: 'II Жалпықазақ съезі — Алаш автономиясы мен Алашорда үкіметінің құрылуы' }
+        ],
+        ubtFacts: [
+          'Алашорда үкіметінің төрағасы — Әлихан Бөкейхан.',
+          'Ахмет Байтұрсынұлы — «Ұлт ұстазы», қазақ әліпбиінің (төте жазу) реформаторы.',
+          'Міржақып Дулатұлы 1909 жылы «Оян, қазақ!» кітабын шығарды.'
+        ],
+        memoryHack: 'Алашорда = 1917 ж. желтоқсан + Әлихан Бөкейхан + Семей (Алаш қаласы).',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><polygon points="120,22 175,48 65,48" fill="#38bdf8"/><rect x="75" y="52" width="12" height="40" fill="#e2e8f0"/><rect x="114" y="52" width="12" height="40" fill="#e2e8f0"/><rect x="153" y="52" width="12" height="40" fill="#e2e8f0"/><rect x="65" y="92" width="110" height="8" fill="#fbbf24"/></svg>`
+      },
+      {
+        id: 'electricity',
+        title: 'Электр энергиясы және Радио',
+        era: 'modern',
+        eraLabel: 'Жаңа заман',
+        year: 'XIX ғ. соңы',
+        icon: '⚡',
+        x: 1430, y: 150,
+        parents: ['printing', 'shokan'],
+        children: ['space_baikonur', 'computer'],
+        summary: [
+          'Электр тогын өндіру және радио толқындары арқылы сымсыз ақпарат тарату адамзат өмірін түбегейлі өзгертті.',
+          'Электр жарығы, зауыттар, байланыс желілері кейінгі компьютерлер мен ғарыш кемелерінің негізі болды.'
+        ],
+        dates: [
+          { year: '1831 жыл', event: 'Майкл Фарадейдің электромагниттік индукцияны ашуы' },
+          { year: '1895 жыл', event: 'Радио байланыстың ойлап табылуы' },
+          { year: '1921 жыл', event: 'Қазақ радиосының ресми түрде іске қосылуы' }
+        ],
+        ubtFacts: [
+          '1927–1930 жылдары Қазақстанда Түркістан–Сібір (Түрксіб) теміржолы салынды.',
+          'Электр энергиясы — барлық цифрлық құрылғылардың негізгі қуат көзі.'
+        ],
+        memoryHack: 'Электр + Радио = Сымсыз байланыс + Компьютерлердің қуат көзі.',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><polygon points="128,18 92,64 118,64 110,104 148,54 122,54" fill="#facc15"/></svg>`
+      },
+      {
+        id: 'space_baikonur',
+        title: 'Байқоңыр ғарыш айлағы',
+        era: 'digital',
+        eraLabel: 'Қазіргі заман',
+        year: '1957 / 1961 / 1991 жж.',
+        icon: '🚀',
+        x: 1600, y: 220,
+        parents: ['electricity', 'alash'],
+        children: ['internet', 'smartphone'],
+        summary: [
+          'Қазақ жеріндегі Байқоңыр ғарыш айлағынан адамзат тарихында тұңғыш рет ғарышқа жол ашылды.',
+          '1957 жылы 4 қазанда алғашқы жерсерік, 1961 жылы 12 сәуірде Юрий Гагарин, ал 1991 жылы 2 қазанда тұңғыш қазақ ғарышкері Тоқтар Әубәкіров ғарышқа ұшты.',
+          'Орбитадағы жерсеріктер бүгінгі смартфоныңдағы GPS навигациясы мен ғаламдық байланысты қамтамасыз етеді.'
+        ],
+        dates: [
+          { year: '1955 жыл', event: 'Байқоңыр ғарыш айлағының құрылысы басталуы' },
+          { year: '1957 ж. 4 қазан', event: 'Әлемдегі тұңғыш жасанды жерсеріктің ұшырылуы' },
+          { year: '1961 ж. 12 сәуір', event: 'Юрий Гагариннің ғарышқа тұңғыш ұшуы' },
+          { year: '1991 ж. 2 қазан', event: 'Тұңғыш қазақ ғарышкері Тоқтар Әубәкіровтің ғарышқа ұшуы' }
+        ],
+        ubtFacts: [
+          'Қазақстанның үш ғарышкері: Тоқтар Әубәкіров (1991), Талғат Мұсабаев (1994, 1998, 2001), Айдын Айымбетов (2015).',
+          'Байқоңыр Қызылорда облысы Қармақшы ауданы аумағында орналасқан.',
+          'Жерсеріктерсіз қазіргі GPS карталары мен ауа райы болжамы жұмыс істемес еді.'
+        ],
+        memoryHack: 'Байқоңыр = 1957 (Жерсерік) + 1961 (Гагарин) + 1991.10.02 (Тоқтар Әубәкіров)!',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><path d="M120 18 C136 42 136 74 128 88 L112 88 C104 74 104 42 120 18 Z" fill="#f8fafc"/><polygon points="112,72 98,92 112,88" fill="#ef4444"/><polygon points="128,72 142,92 128,88" fill="#ef4444"/><circle cx="120" cy="48" r="7" fill="#38bdf8"/><polygon points="114,88 120,108 126,88" fill="#f59e0b"/></svg>`
+      },
+      {
+        id: 'computer',
+        title: 'Микрочип және Компьютер',
+        era: 'digital',
+        eraLabel: 'Қазіргі заман',
+        year: '1971 жыл',
+        icon: '💻',
+        x: 1620, y: 360,
+        parents: ['electricity'],
+        children: ['internet', 'smartphone', 'ai'],
+        summary: [
+          '1971 жылы алғашқы микропроцессор (микрочип) жасалып, бөлмедей үлкен есептеу машиналары үстел үстіне сыятын дербес компьютерге айналды.',
+          'Миллиардтаған транзистор сыятын микрочиптер заманауи телефондар мен серверлердің «миы» болып табылады.'
+        ],
+        dates: [
+          { year: '1946 жыл', event: 'Алғашқы электронды есептеуіш машиналардың (ENIAC) жасалуы' },
+          { year: '1971 жыл', event: 'Алғашқы коммерциялық микропроцессордың шығуы' }
+        ],
+        ubtFacts: [
+          'Микрочип кремний (Si) жартылай өткізгішінен жасалады.',
+          'Компьютерлік технологиялар білім беру, медицина және ғылымды автоматтандырды.'
+        ],
+        memoryHack: 'Микрочип = 1971 ж. + Кремний + Барлық цифрлық техниканың «миы».',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><rect x="85" y="25" width="70" height="70" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/><rect x="102" y="42" width="36" height="36" rx="4" fill="#38bdf8" opacity="0.3"/><line x1="70" y1="45" x2="85" y2="45" stroke="#fbbf24" stroke-width="3"/><line x1="70" y1="75" x2="85" y2="75" stroke="#fbbf24" stroke-width="3"/><line x1="155" y1="45" x2="170" y2="45" stroke="#fbbf24" stroke-width="3"/><line x1="155" y1="75" x2="170" y2="75" stroke="#fbbf24" stroke-width="3"/></svg>`
+      },
+      {
+        id: 'internet',
+        title: 'Интернет және Ғаламдық желі',
+        era: 'digital',
+        eraLabel: 'Қазіргі заман',
+        year: '1991 жыл',
+        icon: '🌐',
+        x: 1780, y: 260,
+        parents: ['space_baikonur', 'computer', 'alash'],
+        children: ['smartphone', 'ai'],
+        summary: [
+          '1991 жылы Тим Бернерс-Ли Дүниежүзілік өрмек (WWW) жүйесін іске қосып, бүкіл планета компьютерлерін бір ақпараттық желіге біріктірді.',
+          'Бүгінде Қазақстан электронды үкімет (eGov) және цифрлық қызметтер бойынша әлемдегі жетекші елдер қатарында.'
+        ],
+        dates: [
+          { year: '1991 жыл', event: 'Дүниежүзілік өрмек (WWW) жүйесінің көпшілікке ашылуы' },
+          { year: '1991 ж. 16 желтоқсан', event: 'Қазақстан Республикасының Мемлекеттік Тәуелсіздігінің жариялануы' }
+        ],
+        ubtFacts: [
+          '1991 жылы 16 желтоқсанда «Қазақстан Республикасының Мемлекеттік тәуелсіздігі туралы» Конституциялық заң қабылданды.',
+          'Интернет білім мен ақпаратты шекарасыз алмасуға мүмкіндік берді.'
+        ],
+        memoryHack: '1991 жыл = Қазақстан Тәуелсіздігі + Тоқтар Әубәкіров + WWW Интернет!',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><circle cx="120" cy="60" r="38" stroke="#38bdf8" stroke-width="2.5" fill="none"/><ellipse cx="120" cy="60" rx="18" ry="38" stroke="#a855f7" stroke-width="2" fill="none"/><line x1="82" y1="60" x2="158" y2="60" stroke="#38bdf8" stroke-width="2"/></svg>`
+      },
+      {
+        id: 'smartphone',
+        title: 'Смартфон — қалтадағы өркениет',
+        era: 'digital',
+        eraLabel: 'Қазіргі заман',
+        year: '2007 жыл – Бүгін',
+        icon: '📱',
+        x: 1940, y: 170,
+        parents: ['space_baikonur', 'computer', 'internet'],
+        children: ['ai'],
+        summary: [
+          'Бір ғана смартфонның ішінде 6000 жылдық адамзат жаңалықтары тоғысқан: Ботайдан басталған жылдам байланыс, Атлах пен Гутенбергтен жеткен кітапхана, Байқоңыр жерсеріктерінің GPS-і және микрочип!',
+          'Смартфон әр оқушының қолындағы әмбебап оқу құралына айналды.'
+        ],
+        dates: [
+          { year: '2007 жыл', event: 'Сенсорлы экранды заманауи смартфондар дәуірінің басталуы' }
+        ],
+        ubtFacts: [
+          'Смартфондағы GPS навигациясы орбиталық жерсеріктер мен радио толқындарына сүйенеді.',
+          'Цифрлық Қазақстан бағдарламасы аясында онлайн білім беру платформалары дамыды.'
+        ],
+        memoryHack: 'Смартфон = Кітап + Радио + Компьютер + Байқоңыр GPS жерсерігі!',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><rect x="94" y="16" width="52" height="88" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/><rect x="100" y="24" width="40" height="68" rx="5" fill="#1e293b"/><circle cx="120" cy="97" r="3" fill="#fbbf24"/></svg>`
+      },
+      {
+        id: 'ai',
+        title: 'Жасанды Интеллект (ЖИ)',
+        era: 'digital',
+        eraLabel: 'Қазіргі заман',
+        year: '2020-жылдар – Болашақ',
+        icon: '🤖',
+        x: 1960, y: 330,
+        parents: ['computer', 'internet', 'smartphone'],
+        children: [],
+        summary: [
+          'Жасанды интеллект — үлкен деректерді талдап, адамға оқуға, ғылыми жаңалық ашуға, мәтін мен код жазуға көмектесетін ең озық технология.',
+          'Бүгінде қазақ тіліндегі жасанды интеллект модельдері де жасалып, ұлттық ғылым мен білімді жаңа белеске шығаруда.'
+        ],
+        dates: [
+          { year: '2023–2026 жж.', event: 'Генеративті жасанды интеллект пен қазақ тілді модельдердің дамуы' }
+        ],
+        ubtFacts: [
+          'Жасанды интеллект нейрондық желілер мен машиналық оқытуға негізделген.',
+          'Бұл сайттағы жұлдыздар желісі де нейрондық байланыс үлгісінде жасалған.'
+        ],
+        memoryHack: 'ЖИ = Адамзаттың бүкіл білімі + Микрочип + Ақылды алгоритмдер.',
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-full"><rect x="85" y="28" width="70" height="58" rx="14" fill="#1e293b" stroke="#a855f7" stroke-width="3"/><circle cx="106" cy="54" r="7" fill="#38bdf8"/><circle cx="134" cy="54" r="7" fill="#38bdf8"/><path d="M104 72 Q120 82 136 72" stroke="#fbbf24" stroke-width="3" fill="none"/><line x1="120" y1="14" x2="120" y2="28" stroke="#38bdf8" stroke-width="3"/></svg>`
+      }
+    ];
+
+    const NODE_MAP = {};
+    NODES.forEach(n => { NODE_MAP[n.id] = n; });
+
+    // ---------------------------------------------------------
+    // 2. "СІЗ БІЛЕСІЗ БЕ?" & 8 GOLDEN UNT FACTS
+    // ---------------------------------------------------------
+    const DYK_ITEMS = [
+      {
+        icon: '🐎',
+        title: 'Жылқы ең алғаш Солтүстік Қазақстанда қолға үйретілген!',
+        text: 'Осыдан 5500 жыл бұрын Ботай қонысында адамдар алғаш рет атқа мінді. Археолог Виктор Зайберт мұнда 158 тұрғын үй мен 130 мың жылқы сүйегін тапты.',
+        nodeId: 'botai'
+      },
+      {
+        icon: '📄',
+        title: 'Қағаз жасау Еуропаға Тараз түбіндегі шайқастан кейін тарады!',
+        text: '751 жылы Тараз маңындағы Атлах шайқасында арабтар мен қарлұқтар жеңіске жетіп, қағаз жасау өнері Отырар мен Самарқандқа өтті.',
+        nodeId: 'atlakh'
+      },
+      {
+        icon: '👑',
+        title: '«Алтын адамның» жанынан 26 таңбалы жазу табылды!',
+        text: '1969 жылы Кемел Ақышев Есік қорғанынан тапқан күміс тостағандағы 26 таңба ежелгі сақтардың өз жазуы болғанын дәлелдеді.',
+        nodeId: 'saka'
+      },
+      {
+        icon: '🔭',
+        title: 'Отырардан шыққан Әл-Фараби «Екінші ұстаз» атанған!',
+        text: '870 жылы Отырарда туған Әбу Насыр әл-Фараби Аристотельден кейінгі «Екінші ұстаз» атанып, 150-ге жуық ғылыми еңбек жазды.',
+        nodeId: 'farabi'
+      },
+      {
+        icon: '🚀',
+        title: 'Смартфондағы GPS навигаторы Байқоңырдан бастау алады!',
+        text: '1957 жылы 4 қазанда Байқоңырдан тұңғыш жерсерік ұшты, ал 1991 жылы 2 қазанда Тоқтар Әубәкіров ғарышқа аттанды.',
+        nodeId: 'space_baikonur'
+      },
+      {
+        icon: '🇰🇿',
+        title: 'Қазақ хандығы 1465 жылы Қозыбасыда құрылды!',
+        text: 'Керей мен Жәнібек сұлтандар Шу мен Талас өзендері бойындағы Қозыбасыда Қазақ хандығының туын тікті.',
+        nodeId: 'kazakh_khanate'
+      }
+    ];
+
+    const GOLDEN_FACTS = [
+      { year: 'б.з.б. 3700–3100 жж.', title: 'Ботай мәдениеті', desc: 'Энеолит дәуірі. Солтүстік Қазақстан. В.Зайберт зерттеді, жылқы қолға үйретілді.', nodeId: 'botai' },
+      { year: 'б.з.б. V–IV ғғ.', title: 'Есік қорғаны (Алтын адам)', desc: '1969 ж. К.Ақышев тапты. 4000 алтын әшекей, 26 таңбалы күміс тостаған.', nodeId: 'saka' },
+      { year: 'б.з.б. 209 жыл', title: 'Ғұн державасы', desc: 'Мөде шаньюй 24 руды біріктірді. Еділ (Аттила) Еуропаға жорық жасады.', nodeId: 'huns' },
+      { year: '552 жыл', title: 'Түрік қағанаты', desc: 'Бумын қаған жужандарды жеңіп, Түрік қағанатын құрды. 603 ж. екіге бөлінді.', nodeId: 'turkic' },
+      { year: '751 жыл шілде', title: 'Атлах шайқасы', desc: 'Тараз маңында арабтар мен қарлұқтар Қытай әскерін жеңіп, қағаз жасау таралды.', nodeId: 'atlakh' },
+      { year: '870–950 жж.', title: 'Әбу Насыр әл-Фараби', desc: 'Отырарда туған «Екінші ұстаз». «Қайырымды қала тұрғындары» еңбегінің авторы.', nodeId: 'farabi' },
+      { year: '1465 жыл', title: 'Қазақ хандығы', desc: 'Керей мен Жәнібек Шу мен Талас бойындағы Қозыбасыда хандық құрды.', nodeId: 'kazakh_khanate' },
+      { year: '1991 ж. 2 қазан', title: 'Тоқтар Әубәкіров', desc: 'Байқоңыр ғарыш айлағынан тұңғыш қазақ ғарышкері ғарышқа ұшты.', nodeId: 'space_baikonur' }
+    ];
+
+    // ---------------------------------------------------------
+    // 3. 100 FLASHCARDS (5 CHAPTERS x 20 CARDS = 100 CARDS)
+    // ---------------------------------------------------------
+    const FLASHCARD_CHAPTERS = [
+      { id: 'fc1', title: '1-тарау: Ботай және Ежелгі дәуір (20)' },
+      { id: 'fc2', title: '2-тарау: Сақтар мен Ғұндар (20)' },
+      { id: 'fc3', title: '3-тарау: Түрік дәуірі мен Жібек жолы (20)' },
+      { id: 'fc4', title: '4-тарау: Қазақ хандығы мен Жаңа заман (20)' },
+      { id: 'fc5', title: '5-тарау: XX ғасыр, Байқоңыр және Ғылым (20)' }
+    ];
+
+    const ALL_FLASHCARDS = [
+      // CHAPTER 1: Ботай және Ежелгі дәуір (1-20)
+      { id: 1, ch: 'fc1', q: 'Ботай мәдениеті қай дәуірге және қай мыңжылдыққа жатады?', a: 'Энеолит (мыс-тас) дәуіріне, б.з.б. 3700–3100 жылдарға жатады.', hint: 'Ботай = Энеолит + б.з.б. IV–III мыңжылдық' },
+      { id: 2, ch: 'fc1', q: 'Ботай қонысы Қазақстанның қай өңірінде орналасқан?', a: 'Солтүстік Қазақстан облысында (Айыртау ауданы).', hint: 'Ботай = Солтүстік Қазақстан' },
+      { id: 3, ch: 'fc1', q: 'Ботай мәдениетін ашып, зерттеген археолог ғалым кім?', a: 'Археолог Виктор Зайберт.', hint: 'Ботай зерттеушісі = Виктор Зайберт' },
+      { id: 4, ch: 'fc1', q: 'Ботай қонысынан неше тұрғын үй орны табылды?', a: '158 тұрғын үй орны табылды.', hint: 'Ботай = 158 тұрғын үй' },
+      { id: 5, ch: 'fc1', q: 'Ботай мәдениетінің әлемдік тарихтағы ең басты жаңалығы не?', a: 'Әлемде ең алғаш рет жабайы жылқының қолға үйретілгені ғылыми дәлелденді.', hint: 'Ботай = Тұңғыш рет жылқыны қолға үйрету' },
+      { id: 6, ch: 'fc1', q: 'Қазақстандағы ең ежелгі тас дәуірі (Палеолит) тұрақтары қай жерден табылды?', a: 'Жамбыл облысындағы Қаратау жотасынан (Бөріқазған, Тәңірқазған).', hint: 'Ежелгі тұрақтар = Қаратау (Бөріқазған, Тәңірқазған)' },
+      { id: 7, ch: 'fc1', q: 'Адамзат тарихындағы ең ұзаққа созылған дәуір қалай аталады?', a: 'Палеолит (Ежелгі тас дәуірі — б.з.б. 2,6 млн – 12 мың жж.).', hint: 'Ең ұзақ дәуір = Палеолит' },
+      { id: 8, ch: 'fc1', q: 'Мезолит (Орта тас дәуірі) кезеңінің басты өнертабыстары қандай?', a: 'Садақ пен жебе, бумеранг және микролиттер (ұсақ тас құралдар).', hint: 'Мезолит = Садақ пен жебе + Микролит' },
+      { id: 9, ch: 'fc1', q: '«Қыш құмыралар заманы» деп қай дәуірді атайды?', a: 'Неолит (Жаңа тас дәуірі — б.з.б. V–III мыңжылдықтар).', hint: 'Неолит = Қыш құмыра + Өндіруші шаруашылық' },
+      { id: 10, ch: 'fc1', q: '«Неолиттік төңкеріс» дегеніміз не?', a: 'Адамдардың терімшілік пен аңшылықтан мал шаруашылығы мен егіншілікке (өндіруші шаруашылыққа) көшуі.', hint: 'Неолиттік төңкеріс = Дайын өнімнен өндіруші шаруашылыққа көшу' },
+      { id: 11, ch: 'fc1', q: 'Қола дәуірінде Қазақстан аумағында қандай әйгілі мәдениет дамыды?', a: 'Андронов мәдениеті (б.з.б. XVIII–VIII ғғ.).', hint: 'Қола дәуірі = Андронов мәдениеті' },
+      { id: 12, ch: 'fc1', q: 'Қола қандай екі металдың қорытпасынан алынады?', a: 'Мыс пен қалайының қорытпасынан.', hint: 'Қола = Мыс + Қалайы' },
+      { id: 13, ch: 'fc1', q: 'Ежелгі заманда мыс пен қалайы өндірудің басты орталықтары қай жерде болды?', a: 'Жезқазған (мыс) және Қалба, Нарын жоталары (қалайы).', hint: 'Жезқазған = мыс; Қалба, Нарын = қалайы' },
+      { id: 14, ch: 'fc1', q: 'Кейінгі қола дәуірінде Орталық Қазақстанда қандай мәдениет қалыптасты?', a: 'Беғазы-Дәндібай мәдениеті (академик Әлкей Марғұлан зерттеді).', hint: 'Беғазы-Дәндібай = Орталық Қазақстан + Әлкей Марғұлан' },
+      { id: 15, ch: 'fc1', q: 'Қола дәуірінің жартасқа салынған суреттері (петроглифтер) қай жерде көп шоғырланған?', a: 'Алматы маңындағы Таңбалы (Тамғалы) шатқалында (ЮНЕСКО тізімінде).', hint: 'Петроглифтер = Таңбалы шатқалы' },
+      { id: 16, ch: 'fc1', q: 'Ежелгі адамдар отты қай кезеңде тұрақты пайдалана бастады?', a: 'Орта палеолит (Мустье) кезеңінде.', hint: 'От жағу = Орта палеолит (Мустье)' },
+      { id: 17, ch: 'fc1', q: 'Ботай мәдениетінде жылқы сүйектерінің үлесі қанша пайызды құрады?', a: 'Табылған барлық жануар сүйектерінің 99,9%-ы жылқы сүйектері болған.', hint: 'Ботай = 99,9% жылқы сүйегі' },
+      { id: 18, ch: 'fc1', q: 'Қазақстан жеріндегі ең алғашқы адамдар қайдан келген деп есептеледі?', a: 'Африка мен Алдыңғы Азиядан (Ежелгі тас дәуірінде).', hint: 'Алғашқы қоныстану = Африка мен Азиядан' },
+      { id: 19, ch: 'fc1', q: 'Энеолит дәуірінің Батыс Қазақстандағы ескерткіші қалай аталады?', a: 'Шебір тұрағы (Маңғыстау өңірі).', hint: 'Батыс Қазақстан энеолиті = Шебір' },
+      { id: 20, ch: 'fc1', q: 'Көшпелі мал шаруашылығына көшуге не себеп болды?', a: 'Қуаңшылықтың күшеюі және жылқыны қолға үйрету (Ботай жетістігі).', hint: 'Көшпелілік себебі = Қуаңшылық + Жылқы' },
+
+      // CHAPTER 2: Сақтар мен Ғұндар (21-40)
+      { id: 21, ch: 'fc2', q: 'Есік қорғанынан «Алтын адам» қай жылы және кімнің басшылығымен табылды?', a: '1969 жылы археолог Кемел Ақышевтің басшылығымен табылды.', hint: '1969 ж. + Есік қорғаны + Кемел Ақышев' },
+      { id: 22, ch: 'fc2', q: '«Алтын адам» қай ғасырға жатады және қасынан қандай жазу табылды?', a: 'Б.з.б. V–IV ғасырларға жатады; 26 таңбалы жазуы бар күміс тостаған табылды.', hint: 'Б.з.б. V–IV ғғ. + 26 таңбалы күміс тостаған' },
+      { id: 23, ch: 'fc2', q: 'Б.з.б. 530 жылы парсы патшасы Кирді жеңген сақ патшайымы кім?', a: 'Томирис патшайым (Массагет тайпасының билеушісі).', hint: '530 ж. + Кирді жеңген = Томирис' },
+      { id: 24, ch: 'fc2', q: 'Б.з.б. 519–518 жылдары I Дарий әскерін шөлге адастырып, ерлік жасаған сақ батыры кім?', a: 'Шырақ батыр.', hint: 'I Дарий + шөл дала = Шырақ ерлігі' },
+      { id: 25, ch: 'fc2', q: 'Сақ қоғамы неше әлеуметтік топқа бөлінді және олардың киім түсі қандай болды?', a: '3 топқа: жауынгерлер (қызыл), абыздар (ақ), малшылар мен егіншілер (сары-көк).', hint: 'Жауынгер = қызыл, Абыз = ақ, Малшы = сары/көк' },
+      { id: 26, ch: 'fc2', q: 'Шошақ бөрікті сақтар (Тиграхауда) қай аумақты мекендеді?', a: 'Жетісу мен Тянь-Шань тауларын мекендеді.', hint: 'Тиграхауда = Жетісу' },
+      { id: 27, ch: 'fc2', q: 'Сақ өнеріндегі басты стиль қалай аталды?', a: '«Аң стилі» (б.з.б. VII ғасырда қалыптасты).', hint: 'Сақ өнері = «Аң стилі»' },
+      { id: 28, ch: 'fc2', q: 'Шығыс Қазақстандағы Берел қорғанын зерттеген археолог кім?', a: 'Зейнолла Самашев (мәңгі тоң басқан патша қорғаны).', hint: 'Берел = Шығыс Қазақстан + Зейнолла Самашев' },
+      { id: 29, ch: 'fc2', q: 'Ғұн мемлекетінің негізін қай жылы және кім қалады?', a: 'Б.з.б. 209 жылы Мөде шаньюй 24 руды біріктіріп қалады.', hint: 'Б.з.б. 209 ж. + Мөде шаньюй' },
+      { id: 30, ch: 'fc2', q: '«Халықтардың ұлы қоныс аударуын» қай тайпа бастады?', a: 'Ғұндар бастады (б.з. II–V ғасырлары).', hint: 'Ұлы қоныс аудару = Ғұндар' },
+      { id: 31, ch: 'fc2', q: 'V ғасырда Еуропаға жорық жасап, Рим империясына соққы берген ғұн қолбасшысы кім?', a: 'Еділ (Аттила) патша (445–453 жж. билік құрды).', hint: 'Еділ = Аттила' },
+      { id: 32, ch: 'fc2', q: '451 жылы Еділ (Аттила) бастаған ғұндар мен римдіктер арасындағы шайқас қайда өтті?', a: 'Галлиядағы (қазіргі Франция) Каталаун даласында.', hint: '451 ж. = Каталаун шайқасы' },
+      { id: 33, ch: 'fc2', q: 'Ғұндардың зергерлік өнеріндегі ерекше стиль қалай аталады?', a: '«Полихромдық стиль» (түрлі-түсті асыл тастармен безендіру).', hint: 'Сақ = Аң стилі; Ғұн = Полихромдық стиль' },
+      { id: 34, ch: 'fc2', q: 'Үйсін мемлекетінің астанасы қай қала болды?', a: 'Қызыл Аңғар (Чигучен) — Ыстықкөл маңында.', hint: 'Үйсін астанасы = Қызыл Аңғар (Чигучен)' },
+      { id: 35, ch: 'fc2', q: 'Үйсін билеушісінің лауазымы қалай аталды?', a: 'Гуньмо (Күнби).', hint: 'Ғұн = Шаньюй; Үйсін = Гуньмо' },
+      { id: 36, ch: 'fc2', q: 'Қаңлы мемлекетінің астанасы қай қала болды?', a: 'Битянь қаласы (Сырдария бойында).', hint: 'Қаңлы астанасы = Битянь' },
+      { id: 37, ch: 'fc2', q: 'Б.з.б. 46–36 жылдары қаңлылар кімдерге қарсы күресте ғұндарға көмектесті?', a: 'Қытайдың Хань империясына қарсы.', hint: 'Қаңлы + Ғұн одағы = Қытайға қарсы' },
+      { id: 38, ch: 'fc2', q: 'Сармат тайпалары Қазақстанның қай аймағын мекендеді?', a: 'Батыс Қазақстан (Арал–Каспий аралығы).', hint: 'Сарматтар = Батыс Қазақстан' },
+      { id: 39, ch: 'fc2', q: 'Атырау облысындағы Аралтөбе қорғанынан табылған «Алтын адам» қай тайпаға жатады?', a: 'Сармат тайпасына жатады.', hint: 'Аралтөбе = Атырау = Сармат' },
+      { id: 40, ch: 'fc2', q: 'Геродот еңбектерінде сақтарды қалай атаған?', a: '«Азиялық скифтер» деп атаған.', hint: 'Геродот = «Азиялық скифтер»' },
+
+      // CHAPTER 3: Түрік дәуірі мен Жібек жолы (41-60)
+      { id: 41, ch: 'fc3', q: 'Түрік қағанаты қай жылы және кімнің басшылығымен құрылды?', a: '552 жылы Бумын қаған жужандарды жеңіп құрды.', hint: '552 ж. + Бумын қаған' },
+      { id: 42, ch: 'fc3', q: 'Түрік қағанаты қай жылы Батыс және Шығыс болып екіге бөлінді?', a: '603 жылы екіге бөлінді.', hint: '552 құрылды → 603 бөлінді' },
+      { id: 43, ch: 'fc3', q: 'Батыс Түрік қағанатының астанасы қай қала болды?', a: 'Суяб қаласы (Шу өзенінің бойында).', hint: 'Батыс Түрік астанасы = Суяб' },
+      { id: 44, ch: 'fc3', q: '«Он оқ бұдун» жүйесі қай мемлекетте қалыптасты?', a: 'Батыс Түрік қағанатында (10 тайпа одағы).', hint: 'Он оқ бұдун = Батыс Түрік қағанаты' },
+      { id: 45, ch: 'fc3', q: '751 жылы Тараз маңындағы Атлах шайқасы кімдердің арасында болды?', a: 'Арабтар мен қарлұқтар бірігіп, Қытайдың Тан империясы әскерін жеңді.', hint: '751 ж. Атлах = Араб + Қарлұқ жеңісі' },
+      { id: 46, ch: 'fc3', q: 'Атлах шайқасының өркениет тарихындағы ең маңызды нәтижесі қандай?', a: 'Қағаз жасау мен жібек тоқу технологиясы Орталық Азияға және Еуропаға тарады.', hint: 'Атлах нәтижесі = Қағаз өндірісі' },
+      { id: 47, ch: 'fc3', q: 'Қарлұқ қағанаты қай жылдары өмір сүрді?', a: '756–940 жылдары (астанасы — Суяб).', hint: 'Қарлұқ қағанаты = 756–940 жж.' },
+      { id: 48, ch: 'fc3', q: 'Оғыз мемлекетінің астанасы қай қала болды?', a: 'Янгикент (Жаңакент) — Сырдарияның төменгі ағысында.', hint: 'Оғыз астанасы = Янгикент' },
+      { id: 49, ch: 'fc3', q: 'Қимақ қағанаты Қазақстанның қай өңірінде орналасты?', a: 'Солтүстік-Шығыс және Орталық Қазақстанда (Ертіс бойында, астанасы — Имақия).', hint: 'Қимақтар = Ертіс бойы + Имақия' },
+      { id: 50, ch: 'fc3', q: 'Қараханидтер мемлекетінде ислам діні қай жылы мемлекеттік дін болып жарияланды?', a: '960 жылы Мұса хан тұсында жарияланды.', hint: 'Қараханидтер = 960 ж. Ислам' },
+      { id: 51, ch: 'fc3', q: 'Әбу Насыр әл-Фараби қай жылы, қай қалада дүниеге келді?', a: '870 жылы Отырар (Фараб) қаласында дүниеге келді.', hint: '870 ж. + Отырар = Әл-Фараби' },
+      { id: 52, ch: 'fc3', q: 'Әл-Фараби әлем ғылымында қандай құрметті атаққа ие болды?', a: 'Аристотельден кейінгі «Екінші ұстаз» атанды.', hint: 'Әл-Фараби = «Екінші ұстаз»' },
+      { id: 53, ch: 'fc3', q: '«Құтты білік» дастанын 1069 жылы жазған ғұлама ойшыл кім?', a: 'Жүсіп Баласағұни.', hint: '«Құтты білік» = Жүсіп Баласағұни' },
+      { id: 54, ch: 'fc3', q: '«Диуани лұғат ат-түрік» (Түркі тілдерінің сөздігі) еңбегінің авторы кім?', a: 'Махмұд Қашқари (XI ғасыр).', hint: 'Түркі сөздігі = Махмұд Қашқари' },
+      { id: 55, ch: 'fc3', q: '«Диуани Хикмет» (Даналық кітабы) еңбегінің авторы, сопылық ілімнің өкілі кім?', a: 'Қожа Ахмет Ясауи (Түркістан қаласы).', hint: '«Диуани Хикмет» = Қожа Ахмет Ясауи' },
+      { id: 56, ch: 'fc3', q: 'Ұлы Жібек жолы қай ғасырда ресми түрде ашылды?', a: 'Б.з.б. II ғасырда (б.з.б. 138 ж. Чжан Цянь сапарынан кейін).', hint: 'Жібек жолы = Б.з.б. II ғасыр' },
+      { id: 57, ch: 'fc3', q: 'Қазақстандағы Ұлы Жібек жолының басты сауда орталықтары қандай?', a: 'Отырар, Тараз, Испиджаб (Сайрам), Түркістан (Ясы), Сығанақ.', hint: 'Отырар, Тараз, Испиджаб, Түркістан' },
+      { id: 58, ch: 'fc3', q: 'XI–XIII ғасырларда Ертістен Дунайға дейінгі дала «Дешті Қыпшақ» аталды. Қыпшақ хандығының астаналары қай қалалар?', a: 'Сығанақ және Ордабазар.', hint: 'Қыпшақ астанасы = Сығанақ' },
+      { id: 59, ch: 'fc3', q: '1219 жылы Шыңғыс хан әскеріне 6 ай бойы ерлікпен қарсы тұрған қала қайсы?', a: 'Отырар қаласы (билеушісі — Қайыр хан).', hint: '1219 ж. Отырар = Қайыр хан (6 ай қорғаныс)' },
+      { id: 60, ch: 'fc3', q: 'Алтын Орда мемлекетінің негізін қай жылы және кім қалады?', a: '1227 жылы Жошы ханның ұлы Батый хан қалады (астанасы — Сарай-Бату).', hint: 'Алтын Орда = Батый хан + Сарай-Бату' },
+
+      // CHAPTER 4: Қазақ хандығы мен Жаңа заман (61-80)
+      { id: 61, ch: 'fc4', q: 'Қазақ хандығы қай жылы және қай жерде құрылды?', a: '1465 жылы Батыс Жетісудағы Шу мен Талас өзендері бойындағы Қозыбасыда.', hint: '1465 ж. + Қозыбасы + Шу мен Талас' },
+      { id: 62, ch: 'fc4', q: 'Қазақ хандығының негізін қалаған сұлтандар және алғашқы ханы кім?', a: 'Керей мен Жәнібек сұлтандар; алғашқы ханы — Керей хан.', hint: 'Керей мен Жәнібек; 1-хан = Керей' },
+      { id: 63, ch: 'fc4', q: 'Қазақ хандығының құрылуы туралы жазған «Тарих-и Рашиди» еңбегінің авторы кім?', a: 'Мұхаммед Хайдар Дулати.', hint: '«Тарих-и Рашиди» = Мұхаммед Хайдар Дулати' },
+      { id: 64, ch: 'fc4', q: 'Қай ханның тұсында Қазақ хандығының халқы 1 миллионға жетіп, «Қасқа жол» заңы шықты?', a: 'Қасым хан тұсында (1511–1518 жж.).', hint: '1 млн халық + «Қасқа жол» = Қасым хан' },
+      { id: 65, ch: 'fc4', q: '«Есім ханның ескі жолы» заңдар жинағын шығарған және Ташкентті қосып алған хан кім?', a: 'Есім хан (1598–1628 жж.).', hint: '«Ескі жол» = Есім хан' },
+      { id: 66, ch: 'fc4', q: '1643 жылы Орбұлақ шайқасында 600 сарбазбен жоңғардың 50 мың әскерін тоқтатқан хан кім?', a: 'Жәңгір хан (көмекке Жалаңтөс баһадүр 20 мың әскермен келді).', hint: '1643 ж. Орбұлақ = Жәңгір хан + Жалаңтөс баһадүр' },
+      { id: 67, ch: 'fc4', q: '«Жеті жарғы» заңдар жинағы қай ханның тұсында қабылданды?', a: 'Тәуке хан тұсында (Төле би, Қазыбек би, Әйтеке би қатысуымен).', hint: '«Жеті жарғы» = Тәуке хан + Үш би' },
+      { id: 68, ch: 'fc4', q: '1723–1727 жылдардағы жоңғар шапқыншылығы тарихта қалай аталды?', a: '«Ақтабан шұбырынды, Алқакөл сұлама».', hint: '1723 ж. = «Ақтабан шұбырынды»' },
+      { id: 69, ch: 'fc4', q: '1726 жылы үш жүздің басын қосқан әйгілі жиын қай жерде өтті?', a: 'Ордабасы тауында (бүкілқазақтық әскер қолбасшысы болып Әбілқайыр хан сайланды).', hint: '1726 ж. = Ордабасы жиыны' },
+      { id: 70, ch: 'fc4', q: '1729 (1730) жылы Балқаш көлінің оңтүстігінде жоңғарларды талқандаған ірі шайқас қайсы?', a: 'Аңырақай шайқасы.', hint: '1729/1730 ж. = Аңырақай шайқасы' },
+      { id: 71, ch: 'fc4', q: '1771 жылы Түркістанда үш жүздің ханы болып сайланған ұлы мемлекет қайраткері кім?', a: 'Абылай хан (1771–1781 жж. билік құрды).', hint: '1771 ж. үш жүз ханы = Абылай хан' },
+      { id: 72, ch: 'fc4', q: '1837–1847 жылдардағы ұлт-азаттық көтерілісті басқарған Қазақ хандығының соңғы ханы кім?', a: 'Кенесары Қасымұлы (1841 жылы хан сайланды).', hint: '1837–1847 жж. = Кенесары хан' },
+      { id: 73, ch: 'fc4', q: '1836–1838 жылдары Бөкей Ордасындағы көтерілісті кімдер басқарды?', a: 'Исатай Тайманұлы мен Махамбет Өтемісұлы.', hint: 'Бөкей Ордасы (1836–1838) = Исатай мен Махамбет' },
+      { id: 74, ch: 'fc4', q: '1440 жылы кітап басу станогын ойлап тапқан неміс өнертапқышы кім?', a: 'Иоганн Гутенберг.', hint: '1440 ж. кітап басу = Иоганн Гутенберг' },
+      { id: 75, ch: 'fc4', q: '1858–1859 жылдары Қашқарияға сапар шегіп, әлемге танылған қазақ ғалымы кім?', a: 'Шоқан Уәлиханов.', hint: 'Қашқария сапары = Шоқан Уәлиханов' },
+      { id: 76, ch: 'fc4', q: '1864 жылы Торғайда тұңғыш қазақ мектебін ашқан ағартушы педагог кім?', a: 'Ыбырай Алтынсарин.', hint: '1864 ж. мектеп = Ыбырай Алтынсарин' },
+      { id: 77, ch: 'fc4', q: 'Қазақ жазба әдебиетінің негізін қалаушы, 45 «Қара сөздің» авторы кім?', a: 'Абай Құнанбайұлы (1845–1904 жж.).', hint: '45 «Қара сөз» = Абай Құнанбайұлы' },
+      { id: 78, ch: 'fc4', q: '1769 жылы бу қозғалтқышын жетілдіріп, өнеркәсіп төңкерісін бастаған өнертапқыш кім?', a: 'Джеймс Уатт.', hint: 'Бу қозғалтқышы = Джеймс Уатт' },
+      { id: 79, ch: 'fc4', q: '1831 жылы электромагниттік индукцияны ашқан ғалым кім?', a: 'Майкл Фарадей.', hint: 'Электр индукциясы = Майкл Фарадей' },
+      { id: 80, ch: 'fc4', q: '1895 жылы сымсыз радио байланысты ойлап тапқан ғалымдар кімдер?', a: 'Александр Попов және Гульельмо Маркони.', hint: '1895 ж. = Радио байланыс' },
+
+      // CHAPTER 5: XX ғасыр, Байқоңыр және Ғылым (81-100)
+      { id: 81, ch: 'fc5', q: '1913–1918 жылдары Орынборда жарық көрген жалпыұлттық газет және оның редакторы кім?', a: '«Қазақ» газеті, редакторы — Ахмет Байтұрсынұлы.', hint: '1913 ж. «Қазақ» газеті = Ахмет Байтұрсынұлы' },
+      { id: 82, ch: 'fc5', q: '1917 жылы желтоқсанда құрылған Алашорда үкіметінің төрағасы кім болды?', a: 'Әлихан Бөкейхан.', hint: 'Алашорда төрағасы = Әлихан Бөкейхан' },
+      { id: 83, ch: 'fc5', q: '1909 жылы «Оян, қазақ!» өлеңдер жинағын шығарған Алаш қайраткері кім?', a: 'Міржақып Дулатұлы.', hint: '«Оян, қазақ!» = Міржақып Дулатұлы' },
+      { id: 84, ch: 'fc5', q: '1920 жылы 26 тамызда құрылған автономиялық республика қалай аталды?', a: 'Қырғыз (Қазақ) АКСР-і (алғашқы астанасы — Орынбор).', hint: '1920 ж. 26 тамыз = Қазақ АКСР-і' },
+      { id: 85, ch: 'fc5', q: '1927–1930 жылдары салынған ірі теміржол магистралі қалай аталады?', a: 'Түркістан–Сібір теміржолы (Түрксіб).', hint: '1927–1930 жж. = Түрксіб' },
+      { id: 86, ch: 'fc5', q: 'Қазақстан Ғылым академиясы қай жылы құрылды және тұңғыш президенті кім?', a: '1946 жылы 1 маусымда құрылды, тұңғыш президенті — Қаныш Сәтбаев.', hint: '1946 ж. Ғылым академиясы = Қаныш Сәтбаев' },
+      { id: 87, ch: 'fc5', q: 'Екінші дүниежүзілік соғыста ерлік көрсеткен қазақтың екі батыр қызы кімдер?', a: 'Әлия Молдағұлова (мерген) және Мәншүк Мәметова (пулеметші).', hint: 'Қазақтың батыр қыздары = Әлия мен Мәншүк' },
+      { id: 88, ch: 'fc5', q: 'Рейхстагқа жеңіс туын тіккен қазақ батыры кім?', a: 'Рақымжан Қошқарбаев (1945 ж. 30 сәуір).', hint: 'Рейхстаг туы = Рақымжан Қошқарбаев' },
+      { id: 89, ch: 'fc5', q: 'Байқоңыр ғарыш айлағынан тұңғыш жасанды жерсерік қай жылы ұшырылды?', a: '1957 жылы 4 қазанда ұшырылды.', hint: '1957 ж. 4 қазан = Тұңғыш жерсерік' },
+      { id: 90, ch: 'fc5', q: 'Адамзат тарихында тұңғыш рет Юрий Гагарин Байқоңырдан ғарышқа қай жылы ұшты?', a: '1961 жылы 12 сәуірде ұшты.', hint: '1961 ж. 12 сәуір = Ю.Гагарин' },
+      { id: 91, ch: 'fc5', q: 'Тұңғыш қазақ ғарышкері Тоқтар Әубәкіров ғарышқа қай жылы ұшты?', a: '1991 жылы 2 қазанда ұшты.', hint: '1991 ж. 2 қазан = Тоқтар Әубәкіров' },
+      { id: 92, ch: 'fc5', q: 'Ғарышқа 3 рет ұшып, ашық ғарышқа шыққан қазақ ғарышкері кім?', a: 'Талғат Мұсабаев (1994, 1998, 2001 жж.).', hint: '3 рет ғарышқа ұшқан = Талғат Мұсабаев' },
+      { id: 93, ch: 'fc5', q: '1989 жылы құрылған «Невада–Семей» антиядролық қозғалысының жетекшісі кім?', a: 'Олжас Сүлейменов (1991 ж. 29 тамызда Семей полигоны жабылды).', hint: '«Невада–Семей» = Олжас Сүлейменов' },
+      { id: 94, ch: 'fc5', q: 'Қазақстан Республикасының Мемлекеттік Тәуелсіздігі қай жылы жарияланды?', a: '1991 жылы 16 желтоқсанда жарияланды.', hint: 'Тәуелсіздік күні = 1991 ж. 16 желтоқсан' },
+      { id: 95, ch: 'fc5', q: 'Ұлттық валютамыз — Теңге қай жылы айналымға енгізілді?', a: '1993 жылы 15 қарашада енгізілді.', hint: 'Теңге күні = 1993 ж. 15 қараша' },
+      { id: 96, ch: 'fc5', q: 'Қазақстан Республикасының қолданыстағы Конституциясы қай жылы қабылданды?', a: '1995 жылы 30 тамызда республикалық референдумда қабылданды.', hint: 'Конституция күні = 1995 ж. 30 тамыз' },
+      { id: 97, ch: 'fc5', q: '1971 жылы компьютерлердің көлемін кішірейтіп, жылдамдығын арттырған өнертабыс не?', a: 'Микропроцессор (микрочип).', hint: '1971 ж. = Микрочип' },
+      { id: 98, ch: 'fc5', q: '1991 жылы Тим Бернерс-Ли іске қосқан ғаламдық ақпараттық жүйе қалай аталады?', a: 'Дүниежүзілік өрмек (WWW / Интернет).', hint: '1991 ж. = WWW Интернет' },
+      { id: 99, ch: 'fc5', q: 'Смартфондағы GPS навигациясы қандай технологияларға негізделген?', a: 'Орбитадағы жерсеріктер (Байқоңырдан ұшырылған) мен микрочипке негізделген.', hint: 'GPS = Жерсерік + Микрочип' },
+      { id: 100, ch: 'fc5', q: 'Қазіргі заманның ең озық технологиясы — Жасанды Интеллект неге сүйенеді?', a: 'Үлкен деректерге (Big Data), нейрондық желілерге және қуатты микрочиптерге.', hint: 'ЖИ = Нейрондық желі + Үлкен деректер' }
+    ];
+
+    // ---------------------------------------------------------
+    // 4. 100 UNT QUIZ QUESTIONS (5 CHAPTERS x 20 QUESTIONS)
+    // ---------------------------------------------------------
+    const QUIZ_CHAPTERS = [
+      { id: 'q1', title: '1-тарау: Ботай және Ежелгі дәуір', desc: 'Тас дәуірі, Ботай мәдениеті, Андронов, Беғазы-Дәндібай' },
+      { id: 'q2', title: '2-тарау: Сақтар мен Ғұндар', desc: 'Алтын адам, Томирис, Мөде шаньюй, Еділ, Үйсін мен Қаңлы' },
+      { id: 'q3', title: '3-тарау: Түрік дәуірі мен Жібек жолы', desc: 'Түрік қағанаты, Атлах шайқасы, Әл-Фараби, Қараханидтер' },
+      { id: 'q4', title: '4-тарау: Қазақ хандығы мен Жаңа заман', desc: '1465 жыл, Қасым хан, Орбұлақ, Абылай, Кенесары, Абай' },
+      { id: 'q5', title: '5-тарау: XX ғасыр, Байқоңыр және Ғылым', desc: 'Алашорда, Түрксіб, Байқоңыр, Тоқтар Әубәкіров, Тәуелсіздік' }
+    ];
+
+    // Generate 100 rich multiple-choice questions mapped cleanly to the 5 chapters
+    const ALL_QUIZ_QUESTIONS = [
+      // Q1-20: Chapter 1 (Ботай және Ежелгі дәуір)
+      { id: 101, ch: 'q1', q: 'Ботай мәдениеті қай дәуірге жатады?', opts: ['Энеолит (мыс-тас) дәуіріне', 'Ерте палеолитке', 'Ерте темір дәуіріне', 'Орта ғасырға'], ans: 0, exp: 'Ботай мәдениеті (б.з.б. 3700–3100 жж.) мыс-тас (энеолит) дәуіріне жатады.' },
+      { id: 102, ch: 'q1', q: 'Ботай қонысын ашып, зерттеген археолог ғалым кім?', opts: ['Кемел Ақышев', 'Виктор Зайберт', 'Әлкей Марғұлан', 'Зейнолла Самашев'], ans: 1, exp: 'Солтүстік Қазақстандағы Ботай қонысын 1980 жылы Виктор Зайберт ашып зерттеді.' },
+      { id: 103, ch: 'q1', q: 'Ботай мәдениетінің әлемдік тарихтағы басты жаңалығы неде?', opts: ['Темір балқыту', 'Жылқыны ең алғаш қолға үйрету', 'Қағаз жасау', 'Кітап басу'], ans: 1, exp: 'Ботайда әлемде тұңғыш рет жабайы жылқы қолға үйретілгені ғылыми дәлелденді.' },
+      { id: 104, ch: 'q1', q: 'Ботай қонысынан неше тұрғын үй орны табылды?', opts: ['58 үй', '158 үй', '250 үй', '40 үй'], ans: 1, exp: 'Ботай қонысынан 158 тұрғын үй орны аршылып алынды.' },
+      { id: 105, ch: 'q1', q: 'Қазақстандағы ең көне палеолит тұрақтары (Бөріқазған, Тәңірқазған) қай өңірде?', opts: ['Қаратау жотасында', 'Маңғыстауда', 'Алтайда', 'Ертіс бойында'], ans: 0, exp: 'Бөріқазған мен Тәңірқазған Жамбыл облысындағы Қаратау жотасында орналасқан.' },
+      { id: 106, ch: 'q1', q: 'Садақ пен жебе қай дәуірде ойлап табылды?', opts: ['Палеолитте', 'Мезолитте', 'Энеолитте', 'Қола дәуірінде'], ans: 1, exp: 'Садақ пен жебе, бумеранг мезолит (орта тас) дәуірінің басты жаңалықтары.' },
+      { id: 107, ch: 'q1', q: '«Қыш құмыралар заманы» деп аталатын дәуір:', opts: ['Палеолит', 'Мезолит', 'Неолит', 'Темір дәуірі'], ans: 2, exp: 'Неолит (жаңа тас дәуірінде) адамдар қыш ыдыс жасауды кеңінен меңгерді.' },
+      { id: 108, ch: 'q1', q: 'Қола дәуірінде Қазақстан жерінде қандай мәдениет өркендеді?', opts: ['Андронов мәдениеті', 'Ботай мәдениеті', 'Отырар мәдениеті', 'Қарлұқ мәдениеті'], ans: 0, exp: 'Б.з.б. XVIII–VIII ғғ. Қазақстан аумағында Андронов мәдениеті дамыды.' },
+      { id: 109, ch: 'q1', q: 'Қола қандай металдардың қорытпасынан жасалады?', opts: ['Темір мен алтын', 'Мыс пен қалайы', 'Күміс пен мырыш', 'Қорғасын мен темір'], ans: 1, exp: 'Қола — мыс пен қалайының қорытпасынан алынатын берік металл.' },
+      { id: 110, ch: 'q1', q: 'Кейінгі қола дәуірінің Беғазы-Дәндібай мәдениетін кім зерттеді?', opts: ['Әлкей Марғұлан', 'Шоқан Уәлиханов', 'Виктор Зайберт', 'Қаныш Сәтбаев'], ans: 0, exp: 'Орталық Қазақстандағы Беғазы-Дәндібай мәдениетін академик Әлкей Марғұлан зерттеді.' },
+      { id: 111, ch: 'q1', q: 'ЮНЕСКО-ның Бүкіләлемдік мұралар тізіміне енген петроглифтер кешені:', opts: ['Таңбалы (Тамғалы)', 'Ботай', 'Есік', 'Отырар'], ans: 0, exp: 'Алматы облысындағы Таңбалы шатқалындағы жартас суреттері ЮНЕСКО тізіміне енген.' },
+      { id: 112, ch: 'q1', q: 'Ежелгі дәуірде мыс өндірудің ең ірі орталығы болған өңір:', opts: ['Жезқазған', 'Торғай', 'Маңғыстау', 'Арал'], ans: 0, exp: 'Жезқазған өңірі ежелден мыс қорытудың алып орталығы болған.' },
+      { id: 113, ch: 'q1', q: 'Адамдар отты қай кезеңде тұрақты жағуды үйренді?', opts: ['Орта палеолитте (Мустье)', 'Қола дәуірінде', 'Орта ғасырда', 'Темір дәуірінде'], ans: 0, exp: 'Орта палеолит (Мустье) кезеңінде адамдар от жағуды толық меңгерді.' },
+      { id: 114, ch: 'q1', q: 'Өндіруші шаруашылық (мал шаруашылығы мен егіншілік) қай дәуірде пайда болды?', opts: ['Неолитте', 'Ерте палеолитте', 'Орта ғасырда', 'Темір дәуірінде'], ans: 0, exp: 'Неолиттік төңкеріс нәтижесінде адамдар өндіруші шаруашылыққа көшті.' },
+      { id: 115, ch: 'q1', q: 'Батыс Қазақстандағы энеолит дәуірінің белгілі тұрағы:', opts: ['Шебір', 'Ботай', 'Бөріқазған', 'Арыстанды'], ans: 0, exp: 'Маңғыстаудағы Шебір тұрағы — энеолит дәуірінің ескерткіші.' },
+      { id: 116, ch: 'q1', q: 'Микролиттер (ұсақ тас құралдар) қай дәуірге тән?', opts: ['Мезолитке', 'Қола дәуіріне', 'Темір дәуіріне', 'Орта ғасырға'], ans: 0, exp: 'Мезолит дәуірінде ұсақ тас тіліктері — микролиттер кең қолданылды.' },
+      { id: 117, ch: 'q1', q: 'Қола дәуірінің қоныстары (Арқайым, Петровка) қандай үлгіде салынды?', opts: ['Дөңгелек және тікбұрышты бекініс түрінде', 'Көпқабатты тас мұнара түрінде', 'Жерасты үңгір түрінде', 'Киіз үй түрінде'], ans: 0, exp: 'Арқайым мен Петровка қоныстары айнала ор қазылған бекініс үлгісінде салынған.' },
+      { id: 118, ch: 'q1', q: 'Ботай мәдениеті Қазақстанның қай аймағында дамыды?', opts: ['Солтүстік Қазақстанда', 'Оңтүстік Қазақстанда', 'Батыс Қазақстанда', 'Жетісуда'], ans: 0, exp: 'Ботай қонысы Солтүстік Қазақстан облысында орналасқан.' },
+      { id: 119, ch: 'q1', q: 'Андроновтықтардың басты кәсібі не болды?', opts: ['Мал шаруашылығы мен теселі егіншілік', 'Тек балық аулау', 'Жібек мата тоқу', 'Қағаз өндіру'], ans: 0, exp: 'Андронов тайпалары бақташылық мал шаруашылығымен және егіншілікпен айналысты.' },
+      { id: 120, ch: 'q1', q: 'Көшпелі мал шаруашылығына көшуге қай жаңалық тікелей әсер етті?', opts: ['Жылқыны қолға үйрету (Ботай)', 'Қағаз жасау', 'Кітап басу', 'Электр тогы'], ans: 0, exp: 'Жылқыны қолға үйрету көшпелі мал шаруашылығының қалыптасуына жол ашты.' },
+
+      // Q21-40: Chapter 2 (Сақтар мен Ғұндар)
+      { id: 121, ch: 'q2', q: 'Есік қорғанынан «Алтын адам» қай жылы табылды?', opts: ['1969 жылы', '1957 жылы', '1980 жылы', '1991 жылы'], ans: 0, exp: '1969 жылы археолог Кемел Ақышев Есік қорғанынан «Алтын адамды» тапты.' },
+      { id: 122, ch: 'q2', q: 'Есік қорғанынан табылған күміс тостағанда неше таңбалы жазу бар?', opts: ['26 таңба', '12 таңба', '38 таңба', '50 таңба'], ans: 0, exp: 'Күміс тостағандағы 26 таңбалы жазу сақтардың өз жазуы болғанын дәлелдейді.' },
+      { id: 123, ch: 'q2', q: 'Б.з.б. 530 жылы парсы патшасы Кирді жеңген сақ патшайымы:', opts: ['Томирис', 'Зарина', 'Бопай', 'Айша бибі'], ans: 0, exp: 'Массагет патшайымы Томирис б.з.б. 530 жылы Кир әскерін талқандады.' },
+      { id: 124, ch: 'q2', q: 'I Дарий әскерін шөлге адастырып, ерлік жасаған сақ батыры:', opts: ['Шырақ', 'Мөде', 'Еділ', 'Қайыр хан'], ans: 0, exp: 'Б.з.б. 519–518 жж. Шырақ парсы әскерін шөл далаға адастырып, елін құтқарды.' },
+      { id: 125, ch: 'q2', q: 'Сақ өнеріндегі басты стиль қалай аталады?', opts: ['«Аң стилі»', '«Полихромдық стиль»', '«Барокко»', '«Модерн»'], ans: 0, exp: 'Б.з.б. VII ғасырда сақтарда «Аң стилі» өнері қалыптасты.' },
+      { id: 126, ch: 'q2', q: 'Ғұн мемлекетінің негізін б.з.б. 209 жылы қалаған билеуші:', opts: ['Мөде шаньюй', 'Бумын қаған', 'Еділ (Аттила)', 'Естеми қаған'], ans: 0, exp: 'Б.з.б. 209 жылы Мөде шаньюй ғұн тайпаларын біріктірді.' },
+      { id: 127, ch: 'q2', q: '«Халықтардың ұлы қоныс аударуын» бастаған тайпа:', opts: ['Ғұндар', 'Сақтар', 'Андроновтықтар', 'Қарлұқтар'], ans: 0, exp: 'Ғұндардың батысқа қозғалуы «Халықтардың ұлы қоныс аударуына» себеп болды.' },
+      { id: 128, ch: 'q2', q: 'V ғасырда Еуропаға жорық жасаған атақты ғұн билеушісі:', opts: ['Еділ (Аттила)', 'Мөде', 'Чжи-Чжи', 'Күлтегін'], ans: 0, exp: 'Еділ (Аттила) 445–453 жылдары Ғұн империясын басқарып, Еуропаға жорық жасады.' },
+      { id: 129, ch: 'q2', q: '451 жылы Еділ (Аттила) мен римдіктер арасындағы ірі шайқас қай жерде өтті?', opts: ['Каталаун даласында', 'Атлах түбінде', 'Орбұлақта', 'Аңырақайда'], ans: 0, exp: '451 жылы Галлиядағы Каталаун шайқасы өтті.' },
+      { id: 130, ch: 'q2', q: 'Ғұндардың зергерлік өнеріндегі басты стиль:', opts: ['Полихромдық стиль', 'Аң стилі', 'Готика', 'Классицизм'], ans: 0, exp: 'Ғұндар асыл тастарды бедерлеу (полихромдық стиль) өнерін дамытты.' },
+      { id: 131, ch: 'q2', q: 'Үйсін мемлекетінің астанасы қай қала?', opts: ['Қызыл Аңғар (Чигучен)', 'Битянь', 'Суяб', 'Отырар'], ans: 0, exp: 'Үйсіндердің астанасы Ыстықкөл маңындағы Қызыл Аңғар (Чигучен) болды.' },
+      { id: 132, ch: 'q2', q: 'Үйсін билеушісінің лауазымы қалай аталды?', opts: ['Гуньмо (Күнби)', 'Шаньюй', 'Қаған', 'Елтебер'], ans: 0, exp: 'Үйсін билеушісі «Гуньмо» деп аталған.' },
+      { id: 133, ch: 'q2', q: 'Қаңлы мемлекетінің астанасы қай қала?', opts: ['Битянь', 'Чигучен', 'Янгикент', 'Сығанақ'], ans: 0, exp: 'Қаңлы мемлекетінің астанасы Сырдария бойындағы Битянь қаласы болды.' },
+      { id: 134, ch: 'q2', q: 'Шығыс Қазақстандағы Берел қорғанын зерттеген ғалым:', opts: ['Зейнолла Самашев', 'Кемел Ақышев', 'Виктор Зайберт', 'Әлкей Марғұлан'], ans: 0, exp: 'Зейнолла Самашев Берел қорғанынан 13 жирен атпен жерленген сақ көсемін тапты.' },
+      { id: 135, ch: 'q2', q: 'Сақ қоғамындағы жауынгерлер қандай түсті киім киген?', opts: ['Қызыл түсті', 'Ақ түсті', 'Сары түсті', 'Қара түсті'], ans: 0, exp: 'Жауынгерлер — қызыл, абыздар — ақ, малшылар мен егіншілер — сары-көк киім киген.' },
+      { id: 136, ch: 'q2', q: 'Геродот сақтарды өз еңбегінде қалай атаған?', opts: ['«Азиялық скифтер»', '«Түркілер»', '«Ғұндар»', '«Қыпшақтар»'], ans: 0, exp: 'Грек тарихшысы Геродот сақтарды «Азиялық скифтер» деп атаған.' },
+      { id: 137, ch: 'q2', q: 'Сармат тайпалары Қазақстанның қай өңірін мекендеді?', opts: ['Батыс Қазақстанды', 'Шығыс Қазақстанды', 'Жетісуды', 'Солтүстік Қазақстанды'], ans: 0, exp: 'Сарматтар Арал–Каспий аралығын (Батыс Қазақстан) мекендеген.' },
+      { id: 138, ch: 'q2', q: 'Атырау облысындағы Аралтөбе қорғанынан табылған «Алтын адам» қай тайпаға тиесілі?', opts: ['Сарматтарға', 'Үйсіндерге', 'Қаңлыларға', 'Қарлұқтарға'], ans: 0, exp: 'Аралтөбе ескерткіші сармат көсеміне тиесілі.' },
+      { id: 139, ch: 'q2', q: 'Шошақ бөрікті сақтар (Тиграхауда) қай жерде өмір сүрді?', opts: ['Жетісуда', 'Арал маңында', 'Ертіс бойында', 'Маңғыстауда'], ans: 0, exp: 'Тиграхауда сақтары Жетісу мен Тянь-Шань тауларын мекендеді.' },
+      { id: 140, ch: 'q2', q: 'Ғұн билеушісінің лауазымы қалай аталды?', opts: ['Шаньюй', 'Гуньмо', 'Қаған', 'Сұлтан'], ans: 0, exp: 'Ғұн мемлекетінің басшысы «Шаньюй» деп аталды.' },
+
+      // Q41-60: Chapter 3 (Түрік дәуірі мен Жібек жолы)
+      { id: 141, ch: 'q3', q: 'Түрік қағанаты қай жылы құрылды?', opts: ['552 жылы', '603 жылы', '751 жылы', '960 жылы'], ans: 0, exp: '552 жылы Бумын қаған жужандарды жеңіп, Түрік қағанатын құрды.' },
+      { id: 142, ch: 'q3', q: 'Түрік қағанаты қай жылы Батыс және Шығыс болып екіге бөлінді?', opts: ['603 жылы', '552 жылы', '704 жылы', '756 жылы'], ans: 0, exp: '603 жылы қағанат Батыс және Шығыс Түрік қағанаттарына бөлінді.' },
+      { id: 143, ch: 'q3', q: 'Батыс Түрік қағанатының астанасы қай қала болды?', opts: ['Суяб', 'Отырар', 'Тараз', 'Сығанақ'], ans: 0, exp: 'Шу өзені бойындағы Суяб қаласы Батыс Түрік қағанатының астанасы болды.' },
+      { id: 144, ch: 'q3', q: '751 жылы Тараз маңындағы Атлах шайқасында кімдер жеңіске жетті?', opts: ['Арабтар мен қарлұқтар', 'Қытай әскері', 'Жоңғарлар', 'Парсылар'], ans: 0, exp: '751 ж. шілдеде арабтар мен қарлұқтар бірігіп, Қытай әскерін талқандады.' },
+      { id: 145, ch: 'q3', q: '751 жылғы Атлах шайқасынан кейін Орталық Азияға қандай өнер таралды?', opts: ['Қағаз жасау және жібек тоқу', 'Бу машинасын жасау', 'Кітап басу станогы', 'Радио байланыс'], ans: 0, exp: 'Атлах шайқасынан кейін қағаз жасау құпиясы Самарқанд пен Отырарға тарады.' },
+      { id: 146, ch: 'q3', q: 'Қарлұқ қағанаты қай жылы құрылды?', opts: ['756 жылы', '552 жылы', '940 жылы', '1219 жылы'], ans: 0, exp: '756 жылы Жетісуда Қарлұқ қағанаты құрылды.' },
+      { id: 147, ch: 'q3', q: 'Оғыз мемлекетінің астанасы қай қала?', opts: ['Янгикент (Жаңакент)', 'Суяб', 'Имақия', 'Баласағұн'], ans: 0, exp: 'Сырдарияның төменгі ағысындағы Янгикент Оғыз мемлекетінің астанасы болды.' },
+      { id: 148, ch: 'q3', q: 'Қараханидтер мемлекетінде ислам діні қай жылы мемлекеттік дін болып жарияланды?', opts: ['960 жылы', '751 жылы', '552 жылы', '1465 жылы'], ans: 0, exp: '960 жылы Мұса хан ислам дінін мемлекеттік дін деп жариялады.' },
+      { id: 149, ch: 'q3', q: 'Әбу Насыр әл-Фараби қай қалада дүниеге келді?', opts: ['Отырар (Фараб)', 'Тараз', 'Түркістан', 'Баласағұн'], ans: 0, exp: 'Әл-Фараби 870 жылы Отырар қаласында туған.' },
+      { id: 150, ch: 'q3', q: 'Әл-Фараби әлем ғылымында қандай атаққа ие болды?', opts: ['«Екінші ұстаз»', '«Ұлт ұстазы»', '«Шығыс жұлдызы»', '«Ұлы жиһанкез»'], ans: 0, exp: 'Аристотельден кейінгі «Екінші ұстаз» атанды.' },
+      { id: 151, ch: 'q3', q: '«Құтты білік» дастанының авторы кім?', opts: ['Жүсіп Баласағұни', 'Махмұд Қашқари', 'Қожа Ахмет Ясауи', 'Әл-Фараби'], ans: 0, exp: '1069 жылы Жүсіп Баласағұни «Құтты білік» дастанын жазды.' },
+      { id: 152, ch: 'q3', q: '«Диуани лұғат ат-түрік» сөздігін жазған ғалым:', opts: ['Махмұд Қашқари', 'Жүсіп Баласағұни', 'Ахмет Иүгінеки', 'Мұхаммед Хайдар Дулати'], ans: 0, exp: 'Махмұд Қашқари XI ғасырда үш томдық түркі тілдерінің сөздігін жазды.' },
+      { id: 153, ch: 'q3', q: '«Диуани Хикмет» (Даналық кітабы) еңбегінің авторы:', opts: ['Қожа Ахмет Ясауи', 'Әл-Фараби', 'Сүлеймен Бақырғани', 'Жүсіп Баласағұни'], ans: 0, exp: 'Түркістанда өмір сүрген Қожа Ахмет Ясауи «Диуани Хикмет» кітабын жазды.' },
+      { id: 154, ch: 'q3', q: 'Ұлы Жібек жолы қай ғасырда ашылды?', opts: ['Б.з.б. II ғасырда', 'Б.з. V ғасырында', 'Х ғасырда', 'XV ғасырда'], ans: 0, exp: 'Б.з.б. 138 жылы Чжан Цянь сапарынан кейін Ұлы Жібек жолы қалыптасты.' },
+      { id: 155, ch: 'q3', q: 'Қазақстандағы Ұлы Жібек жолының басты қақпасы саналған өңір:', opts: ['Жетісу', 'Маңғыстау', 'Сарыарқа', 'Алтай'], ans: 0, exp: 'Жетісу — Шығыс пен Батысты жалғаған Жібек жолының басты қақпасы.' },
+      { id: 156, ch: 'q3', q: '1219 жылы моңғол әскеріне 6 ай бойы берілмей қорғанған Отырар билеушісі:', opts: ['Қайыр хан', 'Жошы хан', 'Батый хан', 'Бумын қаған'], ans: 0, exp: 'Қайыр хан бастаған Отырар халқы 6 ай бойы ерлікпен қорғанды.' },
+      { id: 157, ch: 'q3', q: 'Көне түркі руна жазуы неше әріптен тұрған?', opts: ['38 әріптен', '26 әріптен', '42 әріптен', '20 әріптен'], ans: 0, exp: 'Күлтегін мен Тоныкөк ескерткіштері жазылған руна әліпбиі 38 таңбадан тұрған.' },
+      { id: 158, ch: 'q3', q: 'Қимақ қағанатының астанасы қай қала болды?', opts: ['Имақия', 'Суяб', 'Янгикент', 'Тараз'], ans: 0, exp: 'Ертіс бойындағы Имақия қаласы Қимақ қағанатының астанасы болды.' },
+      { id: 159, ch: 'q3', q: '«Он оқ бұдун» жүйесі қай қағанатта енгізілді?', opts: ['Батыс Түрік қағанатында', 'Қараханидтерде', 'Қимақтарда', 'Оғыздарда'], ans: 0, exp: 'Батыс Түрік қағанаты 10 тайпаға («Он оқ бұдун») бөлініп басқарылды.' },
+      { id: 160, ch: 'q3', q: 'Алтын Орда мемлекетінің негізін қалаған хан:', opts: ['Батый хан', 'Шыңғыс хан', 'Керей хан', 'Қасым хан'], ans: 0, exp: 'Жошы ханның ұлы Батый хан 1227 жылы Алтын Орданың негізін қалады.' },
+
+      // Q61-80: Chapter 4 (Қазақ хандығы мен Жаңа заман)
+      { id: 161, ch: 'q4', q: 'Қазақ хандығы қай жылы құрылды?', opts: ['1465 жылы', '1511 жылы', '1227 жылы', '1723 жылы'], ans: 0, exp: '1465 жылы Керей мен Жәнібек сұлтандар Қазақ хандығын құрды.' },
+      { id: 162, ch: 'q4', q: 'Қазақ хандығының алғашқы туы тігілген жер:', opts: ['Қозыбасы (Шу мен Талас бойы)', 'Түркістан', 'Сарайшық', 'Ордабасы'], ans: 0, exp: 'Батыс Жетісудағы Шу мен Талас өзендері бойындағы Қозыбасыда құрылды.' },
+      { id: 163, ch: 'q4', q: 'Қазақ хандығының ең алғашқы ханы кім болды?', opts: ['Керей хан', 'Жәнібек хан', 'Қасым хан', 'Бұрындық хан'], ans: 0, exp: 'Жасы үлкендігіне қарай алғашқы хан болып Керей сайланды.' },
+      { id: 164, ch: 'q4', q: 'Қай ханның тұсында Қазақ хандығының халқы 1 миллионға жетті?', opts: ['Қасым хан', 'Хақназар хан', 'Есім хан', 'Тәуке хан'], ans: 0, exp: 'Қасым хан тұсында (1511–1518 жж.) хандық шекарасы кеңейіп, халқы 1 млн-ға жетті.' },
+      { id: 165, ch: 'q4', q: '1643 жылы Орбұлақ шайқасында 600 сарбазбен жоңғар әскерін тоқтатқан хан:', opts: ['Жәңгір хан', 'Абылай хан', 'Есім хан', 'Әбілқайыр хан'], ans: 0, exp: 'Жәңгір хан 600 сарбазбен 50 мың жоңғарды бөгеп, Жалаңтөс баһадүрмен бірге жеңіске жетті.' },
+      { id: 166, ch: 'q4', q: '«Жеті жарғы» заңдар жинағы қай ханның тұсында жасалды?', opts: ['Тәуке хан', 'Қасым хан', 'Есім хан', 'Кенесары хан'], ans: 0, exp: 'Тәуке хан Төле, Қазыбек, Әйтеке билермен бірге «Жеті жарғыны» қабылдады.' },
+      { id: 167, ch: 'q4', q: '«Ақтабан шұбырынды, Алқакөл сұлама» қай жылдары болды?', opts: ['1723–1727 жж.', '1643–1645 жж.', '1837–1847 жж.', '1916–1917 жж.'], ans: 0, exp: '1723 жылы жоңғарлардың тұтқиылдан шабуылы «Ақтабан шұбырындыға» әкелді.' },
+      { id: 168, ch: 'q4', q: '1726 жылы бүкілқазақтық әскер құру туралы шешім қабылданған жиын:', opts: ['Ордабасы жиыны', 'Қозыбасы жиыны', 'Қарақұм жиыны', 'Орынбор съезі'], ans: 0, exp: '1726 жылы Ордабасы тауында үш жүздің өкілдері бас қосты.' },
+      { id: 169, ch: 'q4', q: '1729 (1730) жылы жоңғарларға күйрете соққы берген ірі шайқас:', opts: ['Аңырақай шайқасы', 'Орбұлақ шайқасы', 'Бұланты шайқасы', 'Атлах шайқасы'], ans: 0, exp: 'Балқаш көлінің оңтүстігіндегі Аңырақай шайқасында қазақ жасақтары ірі жеңіске жетті.' },
+      { id: 170, ch: 'q4', q: '1771 жылы Түркістанда үш жүздің ханы болып сайланған қайраткер:', opts: ['Абылай хан', 'Әбілқайыр хан', 'Уәли хан', 'Кенесары хан'], ans: 0, exp: '1771 жылы Абылай хан үш жүздің ортақ ханы болып сайланды.' },
+      { id: 171, ch: 'q4', q: '1837–1847 жылдардағы ұлт-азаттық көтерілістің басшысы:', opts: ['Кенесары Қасымұлы', 'Сырым Датұлы', 'Исатай Тайманұлы', 'Жанқожа Нұрмұхамедұлы'], ans: 0, exp: 'Кенесары Қасымұлы 10 жыл бойы патша өкіметіне қарсы көтерілісті басқарды.' },
+      { id: 172, ch: 'q4', q: '1836–1838 жылдары Бөкей Ордасындағы көтерілісті кімдер басқарды?', opts: ['Исатай мен Махамбет', 'Сырым Датұлы', 'Амангелді Иманов', 'Кенесары хан'], ans: 0, exp: 'Исатай Тайманұлы мен Махамбет Өтемісұлы Бөкей Ордасындағы көтерілісті басқарды.' },
+      { id: 173, ch: 'q4', q: '1440 жылы кітап басу станогын ойлап тапқан өнертапқыш:', opts: ['Иоганн Гутенберг', 'Джеймс Уатт', 'Майкл Фарадей', 'Томас Эдисон'], ans: 0, exp: '1440 жылы Иоганн Гутенберг кітап басу станогын жасап, білімнің таралуын жеделдетті.' },
+      { id: 174, ch: 'q4', q: '1858–1859 жылдары Қашқарияға сапар шегіп, әлемге танылған ғалым:', opts: ['Шоқан Уәлиханов', 'Ыбырай Алтынсарин', 'Абай Құнанбайұлы', 'Қаныш Сәтбаев'], ans: 0, exp: 'Шоқан Уәлиханов Қашқарияға құпия сапар шегіп, құнды еңбек жазды.' },
+      { id: 175, ch: 'q4', q: '1864 жылы Торғайда тұңғыш қазақ мектебін ашқан ағартушы:', opts: ['Ыбырай Алтынсарин', 'Шоқан Уәлиханов', 'Ахмет Байтұрсынұлы', 'Абай Құнанбайұлы'], ans: 0, exp: 'Ыбырай Алтынсарин 1864 жылы Торғайда тұңғыш мектеп ашып, «Қазақ хрестоматиясын» жазды.' },
+      { id: 176, ch: 'q4', q: '45 «Қара сөз» жазып, қазақ жазба әдебиетінің негізін қалаған ұлы ақын:', opts: ['Абай Құнанбайұлы', 'Махамбет Өтемісұлы', 'Сүйінбай Аронұлы', 'Шәкәрім Құдайбердіұлы'], ans: 0, exp: 'Абай Құнанбайұлы (1845–1904) — ұлы ақын, ойшыл, аудармашы.' },
+      { id: 177, ch: 'q4', q: '«Тарих-и Рашиди» еңбегінің авторы:', opts: ['Мұхаммед Хайдар Дулати', 'Қадырғали Жалаири', 'Әл-Фараби', 'Жүсіп Баласағұни'], ans: 0, exp: 'Мұхаммед Хайдар Дулати Қазақ хандығының құрылу тарихын жазды.' },
+      { id: 178, ch: 'q4', q: '1769 жылы бу қозғалтқышын жетілдірген ғалым:', opts: ['Джеймс Уатт', 'Гутенберг', 'Попов', 'Фарадей'], ans: 0, exp: 'Джеймс Уатт бу қозғалтқышын жетілдіріп, теміржол мен зауыттарға жол ашты.' },
+      { id: 179, ch: 'q4', q: '1895 жылы радио байланысты ойлап тапқан ғалым:', opts: ['Александр Попов', 'Иоганн Гутенберг', 'Джеймс Уатт', 'Чжан Цянь'], ans: 0, exp: '1895 жылы сымсыз радио байланыс ойлап табылды.' },
+      { id: 180, ch: 'q4', q: '«Есім ханның ескі жолы» заңын шығарған хан:', opts: ['Есім хан', 'Қасым хан', 'Тәуке хан', 'Абылай хан'], ans: 0, exp: 'Есім хан (1598–1628) «Есім ханның ескі жолы» заңдар жинағын қалыптастырды.' },
+
+      // Q81-100: Chapter 5 (XX ғасыр, Байқоңыр және Ғылым)
+      { id: 181, ch: 'q5', q: '1913 жылы Орынборда «Қазақ» газетін шығарған ұлт ұстазы:', opts: ['Ахмет Байтұрсынұлы', 'Әлихан Бөкейхан', 'Міржақып Дулатұлы', 'Мұстафа Шоқай'], ans: 0, exp: 'Ахмет Байтұрсынұлы 1913–1918 жж. «Қазақ» газетінің бас редакторы болды.' },
+      { id: 182, ch: 'q5', q: '1917 жылы желтоқсанда құрылған Алашорда үкіметінің төрағасы:', opts: ['Әлихан Бөкейхан', 'Ахмет Байтұрсынұлы', 'Халел Досмұхамедов', 'Мұхамеджан Тынышбаев'], ans: 0, exp: 'Әлихан Бөкейхан Алашорда үкіметінің төрағасы болып сайланды.' },
+      { id: 183, ch: 'q5', q: '1909 жылы «Оян, қазақ!» кітабын жазған қайраткер:', opts: ['Міржақып Дулатұлы', 'Мағжан Жұмабаев', 'Сәкен Сейфуллин', 'Жүсіпбек Аймауытов'], ans: 0, exp: 'Міржақып Дулатұлы «Оян, қазақ!» жинағы арқылы халықты оқу-білімге шақырды.' },
+      { id: 184, ch: 'q5', q: '1920 жылы құрылған Қазақ АКСР-інің ең алғашқы астанасы:', opts: ['Орынбор', 'Қызылорда', 'Алматы', 'Астана'], ans: 0, exp: '1920–1925 жылдары астана Орынбор қаласы болды.' },
+      { id: 185, ch: 'q5', q: '1927–1930 жылдары салынған алып теміржол магистралі:', opts: ['Түрксіб (Түркістан–Сібір)', 'Байқоңыр жолы', 'Трансібір', 'Жібек жолы'], ans: 0, exp: 'Түрксіб теміржолы Орталық Азия мен Сібірді байланыстырды.' },
+      { id: 186, ch: 'q5', q: '1946 жылы құрылған Қазақстан Ғылым академиясының тұңғыш президенті:', opts: ['Қаныш Сәтбаев', 'Әлкей Марғұлан', 'Мұхтар Әуезов', 'Дінмұхамед Қонаев'], ans: 0, exp: 'Академик Қаныш Сәтбаев 1946 жылы Қазақстан Ғылым академиясының тұңғыш президенті болды.' },
+      { id: 187, ch: 'q5', q: '1945 жылы 30 сәуірде Рейхстагқа жеңіс туын тіккен қазақ батыры:', opts: ['Рақымжан Қошқарбаев', 'Бауыржан Момышұлы', 'Талғат Бигелдинов', 'Қасым Қайсенов'], ans: 0, exp: 'Рақымжан Қошқарбаев Григорий Булатовпен бірге Рейхстагқа ту тікті.' },
+      { id: 188, ch: 'q5', q: 'Байқоңыр ғарыш айлағынан әлемдегі тұңғыш жерсерік қай жылы ұшырылды?', opts: ['1957 ж. 4 қазан', '1961 ж. 12 сәуір', '1991 ж. 2 қазан', '1955 ж. 2 маусым'], ans: 0, exp: '1957 жылы 4 қазанда Байқоңырдан тұңғыш жасанды жерсерік ұшты.' },
+      { id: 189, ch: 'q5', q: 'Юрий Гагарин Байқоңырдан ғарышқа қай жылы ұшты?', opts: ['1961 ж. 12 сәуір', '1957 ж. 4 қазан', '1991 ж. 2 қазан', '1969 ж. 20 шілде'], ans: 0, exp: '1961 жылы 12 сәуірде Ю.Гагарин адамзат тарихында тұңғыш рет ғарышқа ұшты.' },
+      { id: 190, ch: 'q5', q: 'Тұңғыш қазақ ғарышкері Тоқтар Әубәкіров ғарышқа қай жылы ұшты?', opts: ['1991 ж. 2 қазан', '1994 ж. 1 шілде', '1961 ж. 12 сәуір', '2015 ж. 2 қыркүйек'], ans: 0, exp: '1991 жылы 2 қазанда Тоқтар Әубәкіров Байқоңырдан ғарышқа аттанды.' },
+      { id: 191, ch: 'q5', q: 'Ғарышқа 3 рет ұшып, ашық ғарышқа шыққан қазақ ғарышкері:', opts: ['Талғат Мұсабаев', 'Тоқтар Әубәкіров', 'Айдын Айымбетов', 'Юрий Гагарин'], ans: 0, exp: 'Талғат Мұсабаев 1994, 1998, 2001 жылдары үш рет ғарышқа ұшты.' },
+      { id: 192, ch: 'q5', q: '1989 жылы құрылған «Невада–Семей» антиядролық қозғалысының жетекшісі:', opts: ['Олжас Сүлейменов', 'Мұхтар Шаханов', 'Қаныш Сәтбаев', 'Ораз Жандосов'], ans: 0, exp: 'Ақын Олжас Сүлейменов «Невада–Семей» қозғалысын басқарып, полигонның жабылуына үлес қосты.' },
+      { id: 193, ch: 'q5', q: 'Қазақстан Республикасының Мемлекеттік Тәуелсіздігі қай жылы жарияланды?', opts: ['1991 ж. 16 желтоқсан', '1990 ж. 25 қазан', '1993 ж. 15 қараша', '1995 ж. 30 тамыз'], ans: 0, exp: '1991 жылы 16 желтоқсанда Қазақстан Тәуелсіздігі жарияланды.' },
+      { id: 194, ch: 'q5', q: 'Ұлттық валютамыз — Теңге қай жылы айналымға енді?', opts: ['1993 ж. 15 қараша', '1991 ж. 16 желтоқсан', '1992 ж. 4 маусым', '1995 ж. 30 тамыз'], ans: 0, exp: '1993 жылы 15 қарашада ұлттық валюта — Теңге енгізілді.' },
+      { id: 195, ch: 'q5', q: 'Қазақстан Республикасының қолданыстағы Конституциясы қай жылы қабылданды?', opts: ['1995 ж. 30 тамыз', '1993 ж. 28 қаңтар', '1991 ж. 16 желтоқсан', '1997 ж. 10 желтоқсан'], ans: 0, exp: '1995 жылы 30 тамызда республикалық референдумда Конституция қабылданды.' },
+      { id: 196, ch: 'q5', q: '1971 жылы компьютерлердің шағын әрі жылдам болуына жол ашқан өнертабыс:', opts: ['Микропроцессор (микрочип)', 'Бу қозғалтқышы', 'Телеграф', 'Компас'], ans: 0, exp: '1971 жылы микрочиптің жасалуы дербес компьютерлер дәуірін бастады.' },
+      { id: 197, ch: 'q5', q: '1991 жылы Тим Бернерс-Ли іске қосқан ғаламдық желі:', opts: ['Дүниежүзілік өрмек (WWW)', 'Телеграф', 'Түрксіб', 'Радио'], ans: 0, exp: '1991 жылы WWW жүйесі іске қосылып, Интернет бүкіл әлемге тарады.' },
+      { id: 198, ch: 'q5', q: 'Смартфондағы GPS навигациясы қай өнертабысқа тікелей сүйенеді?', opts: ['Орбиталық жерсеріктер мен микрочипке', 'Тек қағаз картаға', 'Бу қазанына', 'Алғашқы арбаға'], ans: 0, exp: 'Байқоңыр сияқты ғарыш айлақтарынан ұшқан жерсеріктер GPS қызметін қамтамасыз етеді.' },
+      { id: 199, ch: 'q5', q: 'Байқоңыр ғарыш айлағы Қазақстанның қай облысында орналасқан?', opts: ['Қызылорда облысында', 'Маңғыстау облысында', 'Ақтөбе облысында', 'Қарағанды облысында'], ans: 0, exp: 'Байқоңыр Қызылорда облысы Қармақшы ауданында орналасқан.' },
+      { id: 200, ch: 'q5', q: 'Қазіргі заманның ең озық технологиясы — Жасанды Интеллект неге негізделеді?', opts: ['Нейрондық желілер мен үлкен деректерге', 'Бу қозғалтқышына', 'Қола құралдарға', 'Тек қағаз кітаптарға'], ans: 0, exp: 'Жасанды интеллект нейрондық желілер, микрочиптер және үлкен деректер негізінде жұмыс істейді.' }
+    ];
+
+    // ---------------------------------------------------------
+    // 5. MATCHING GAME DATA (5 CHAPTERS)
+    // ---------------------------------------------------------
+    const MATCH_SETS = {
+      q1: [
+        { left: 'Ботай мәдениеті', right: 'б.з.б. 3700–3100 жж. (Жылқы)' },
+        { left: 'Виктор Зайберт', right: 'Ботай қонысын ашқан археолог' },
+        { left: 'Андронов мәдениеті', right: 'Қола дәуірі (б.з.б. XVIII–VIII ғғ.)' },
+        { left: 'Беғазы-Дәндібай', right: 'Әлкей Марғұлан зерттеген мәдениет' },
+        { left: 'Бөріқазған, Тәңірқазған', right: 'Қаратаудағы ежелгі тас тұрақтары' },
+        { left: 'Мезолит жаңалығы', right: 'Садақ пен жебе, микролиттер' }
+      ],
+      q2: [
+        { left: 'Есік қорғаны (Алтын адам)', right: '1969 ж. Кемел Ақышев тапты' },
+        { left: 'Томирис патшайым', right: 'б.з.б. 530 ж. Кирді жеңді' },
+        { left: 'Мөде шаньюй', right: 'б.з.б. 209 ж. Ғұн мемлекетін құрды' },
+        { left: 'Еділ (Аттила)', right: '451 ж. Каталаун шайқасы' },
+        { left: 'Үйсін астанасы', right: 'Қызыл Аңғар (Чигучен)' },
+        { left: 'Қаңлы астанасы', right: 'Битянь қаласы' }
+      ],
+      q3: [
+        { left: 'Түрік қағанатының құрылуы', right: '552 ж. Бумын қаған' },
+        { left: 'Атлах шайқасы', right: '751 ж. Тараз маңы (Қағаз таралуы)' },
+        { left: 'Әбу Насыр әл-Фараби', right: '870 ж. Отырар («Екінші ұстаз»)' },
+        { left: 'Жүсіп Баласағұни', right: '«Құтты білік» дастаны' },
+        { left: 'Махмұд Қашқари', right: '«Диуани лұғат ат-түрік»' },
+        { left: 'Қараханидтерде Ислам діні', right: '960 ж. Мұса хан жариялады' }
+      ],
+      q4: [
+        { left: 'Қазақ хандығының құрылуы', right: '1465 ж. Қозыбасы (Керей мен Жәнібек)' },
+        { left: 'Қасым хан', right: '1 млн халық, «Қасқа жол» заңы' },
+        { left: 'Орбұлақ шайқасы', right: '1643 ж. Жәңгір хан мен Жалаңтөс' },
+        { left: '«Ақтабан шұбырынды»', right: '1723–1727 жж. жоңғар шапқыншылығы' },
+        { left: 'Кенесары Қасымұлы', right: '1837–1847 жж. ұлт-азаттық көтеріліс' },
+        { left: 'Иоганн Гутенберг', right: '1440 ж. кітап басу станогы' }
+      ],
+      q5: [
+        { left: '«Қазақ» газеті', right: '1913 ж. Ахмет Байтұрсынұлы' },
+        { left: 'Алашорда үкіметі', right: '1917 ж. Әлихан Бөкейхан' },
+        { left: 'Тұңғыш жерсерік (Байқоңыр)', right: '1957 ж. 4 қазан' },
+        { left: 'Тоқтар Әубәкіров', right: '1991 ж. 2 қазан (Тұңғыш қазақ ғарышкері)' },
+        { left: 'ҚР Мемлекеттік Тәуелсіздігі', right: '1991 ж. 16 желтоқсан' },
+        { left: 'Ұлттық валюта — Теңге', right: '1993 ж. 15 қараша' }
+      ]
+    };
+
+    // ---------------------------------------------------------
+    // 6. ALCHEMY INVENTION LAB DATA (20 ELEMENTS)
+    // ---------------------------------------------------------
+    const ALCHEMY_ELEMENTS = {
+      fire: { id: 'fire', name: 'От', icon: '🔥', desc: 'Жылу мен энергияның алғашқы көзі.' },
+      stone: { id: 'stone', name: 'Тас', icon: '🪨', desc: 'Ең алғашқы еңбек құралы.' },
+      horse: { id: 'horse', name: 'Жылқы', icon: '🐎', desc: 'Ботайда қолға үйретілген тұлпар.' },
+      plant: { id: 'plant', name: 'Өсімдік', icon: '🌿', desc: 'Талшық, ағаш және табиғи шикізат.' },
+      metal: { id: 'metal', name: 'Темір', icon: '⚙️', desc: 'Берік құралдар мен қару негізі.' },
+
+      wheel: { id: 'wheel', name: 'Доңғалақ', icon: '🛞', desc: 'Тас пен ағаштан жасалған ұлы жаңалық.' },
+      cart: { id: 'cart', name: 'Күйме арба', icon: '🛒', desc: 'Жылқы мен доңғалақтың қосындысы.' },
+      stirrup: { id: 'stirrup', name: 'Үзеңгі', icon: '🏇', desc: 'Салт атты жауынгердің тепе-теңдігі.' },
+      silk_road: { id: 'silk_road', name: 'Ұлы Жібек жолы', icon: '🐪', desc: 'Керуендер мен сауда желісі.' },
+      paper: { id: 'paper', name: 'Қағаз (Атлах)', icon: '📄', desc: '751 ж. Атлах шайқасынан кейін тараған жазу құралы.' },
+      printing: { id: 'printing', name: 'Кітап басу', icon: '📚', desc: '1440 ж. Гутенберг станогы.' },
+      steam: { id: 'steam', name: 'Бу қозғалтқышы', icon: '🚂', desc: 'От пен судың буынан туған қуат.' },
+      electricity: { id: 'electricity', name: 'Электр тогы', icon: '⚡', desc: 'Жарық пен барлық техниканың қуаты.' },
+      radio: { id: 'radio', name: 'Радио байланыс', icon: '📡', desc: 'Алысқа сымсыз хабар жеткізу.' },
+      microchip: { id: 'microchip', name: 'Микрочип', icon: '💻', desc: 'Компьютердің есептеу миы.' },
+      rocket: { id: 'rocket', name: 'Зымыран (Байқоңыр)', icon: '🚀', desc: '1957 ж. ғарышқа жол ашқан кеме.' },
+      satellite: { id: 'satellite', name: 'Жерсерік (GPS)', icon: '🛰️', desc: 'Орбитадағы навигация және байланыс.' },
+      internet: { id: 'internet', name: 'Интернет', icon: '🌐', desc: 'Бүкіл әлемді қосқан желі.' },
+      smartphone: { id: 'smartphone', name: 'Смартфон', icon: '📱', desc: 'Қалтадағы әмбебап құрылғы.' },
+      ai_bot: { id: 'ai_bot', name: 'Жасанды Интеллект', icon: '🤖', desc: 'Адамзаттың ең озық ақылды көмекшісі!' }
+    };
+
+    const ALCHEMY_RECIPES = [
+      { a: 'stone', b: 'plant', result: 'wheel', hint: 'Тас пен Өсімдікті (ағаш) қосып көр.' },
+      { a: 'horse', b: 'wheel', result: 'cart', hint: 'Жылқы мен Доңғалақты біріктір.' },
+      { a: 'horse', b: 'metal', result: 'stirrup', hint: 'Жылқы мен Темірді қос.' },
+      { a: 'cart', b: 'plant', result: 'silk_road', hint: 'Күйме арба мен Өсімдікті (жібек/тауар) қос.' },
+      { a: 'plant', b: 'stone', result: 'paper', hint: 'Өсімдік талшығы мен Тасты қос (Қағаз).' },
+      { a: 'paper', b: 'metal', result: 'printing', hint: 'Қағаз бен Темір әріптерді қос (Кітап басу).' },
+      { a: 'fire', b: 'metal', result: 'steam', hint: 'От пен Темір қазанды қос (Бу қозғалтқышы).' },
+      { a: 'steam', b: 'metal', result: 'electricity', hint: 'Бу қозғалтқышы мен Темір генераторды қос.' },
+      { a: 'electricity', b: 'metal', result: 'radio', hint: 'Электр тогы мен Темір антеннаны қос.' },
+      { a: 'electricity', b: 'stone', result: 'microchip', hint: 'Электр тогы мен Тасты (кремний) қос.' },
+      { a: 'fire', b: 'steam', result: 'rocket', hint: 'От пен Бу қозғалтқышын қос (Зымыран).' },
+      { a: 'rocket', b: 'radio', result: 'satellite', hint: 'Зымыран мен Радио байланысты қос.' },
+      { a: 'microchip', b: 'radio', result: 'internet', hint: 'Микрочип пен Радио толқындарын қос.' },
+      { a: 'internet', b: 'satellite', result: 'smartphone', hint: 'Интернет пен Жерсерікті (GPS) қос.' },
+      { a: 'smartphone', b: 'printing', result: 'ai_bot', hint: 'Смартфон мен Кітап басудағы (бүкіл білімді) қос!' }
+    ];
+
+    // ---------------------------------------------------------
+    // 7. STATE MANAGEMENT (LOCALSTORAGE)
+    // ---------------------------------------------------------
+    const STORAGE_KEY = 'orkenietter_dnk_state_v3';
+    let appState = {
+      readTopics: [],
+      learnedFlashcards: [],
+      bestQuizScore: 0,
+      discoveredElements: ['fire', 'stone', 'horse', 'plant', 'metal'],
+      bookmarks: [],
+      mistakes: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) { /* ignore */ }
+      updateDashboardUI();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    // ---------------------------------------------------------
+    // 8. TAB NAVIGATION & DASHBOARD
+    // ---------------------------------------------------------
+    function switchTab(tabId) {
+      stopAutoTour();
+      stopKaraokeReader();
+
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-sky-500/20 text-sky-300 border border-sky-400/40';
+        } else {
+          btn.className = 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-300 hover:bg-slate-800/80 transition';
+        }
+      });
+
+      if (tabId === 'map') {
+        resizeCanvas();
+        if (!selectedNodeId) resetMapCamera();
+      } else if (tabId === 'flashcards') {
+        renderFlashcardUI();
+      } else if (tabId === 'matching') {
+        initMatchingGame();
+      } else if (tabId === 'dates') {
+        renderChronologyTable('');
+        renderMistakesList();
+      } else if (tabId === 'alchemy') {
+        renderAlchemyUI();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateDashboardUI() {
+      const readCount = appState.readTopics.length;
+      const fcCount = appState.learnedFlashcards.length;
+      const invCount = appState.discoveredElements.length;
+
+      document.getElementById('statTopicsRead').textContent = `${readCount} / ${NODES.length}`;
+      document.getElementById('barTopicsRead').style.width = `${Math.round((readCount / NODES.length) * 100)}%`;
+
+      document.getElementById('statFlashLearned').textContent = `${fcCount} / ${ALL_FLASHCARDS.length}`;
+      document.getElementById('barFlashLearned').style.width = `${Math.round((fcCount / ALL_FLASHCARDS.length) * 100)}%`;
+
+      document.getElementById('statBestQuiz').textContent = `${appState.bestQuizScore} ұпай`;
+
+      document.getElementById('statInventions').textContent = `${invCount} / 20`;
+      document.getElementById('barInventions').style.width = `${Math.round((invCount / 20) * 100)}%`;
+      document.getElementById('alchemyScoreBadge').textContent = `${invCount} / 20`;
+
+      // Rank calculation
+      const totalPoints = readCount * 2 + fcCount + appState.bestQuizScore + (invCount - 5) * 2;
+      let rank = 'Жас зерттеуші';
+      if (totalPoints >= 80) rank = '🏆 ҰБТ Чемпионы';
+      else if (totalPoints >= 30) rank = '🎓 Тарих білгірі';
+      document.getElementById('studentRankBadge').textContent = rank;
+
+      // Mistake badge
+      document.getElementById('mistakeCountBadge').textContent = appState.mistakes.length;
+
+      // Bookmarks on Home
+      const bmContainer = document.getElementById('homeBookmarksContainer');
+      const bmList = document.getElementById('homeBookmarksList');
+      if (appState.bookmarks.length > 0) {
+        bmContainer.classList.remove('hidden');
+        bmList.innerHTML = appState.bookmarks.map(id => {
+          const n = NODE_MAP[id];
+          if (!n) return '';
+          return `<button onclick="openNodeOnMap('${n.id}')" class="px-3 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-200 text-xs sm:text-sm font-bold transition">${n.icon} ${n.title}</button>`;
+        }).join('');
+      } else {
+        bmContainer.classList.add('hidden');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 9. HOME FEATURES (SEARCH, BLITZ, CAROUSEL, GOLDEN FACTS)
+    // ---------------------------------------------------------
+    function handleHomeSearch(query) {
+      const box = document.getElementById('homeSearchResults');
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        box.classList.add('hidden');
+        return;
+      }
+      const matches = NODES.filter(n =>
+        n.title.toLowerCase().includes(q) ||
+        n.summary.some(s => s.toLowerCase().includes(q)) ||
+        n.ubtFacts.some(f => f.toLowerCase().includes(q))
+      );
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="p-4 text-sm text-slate-400">Тақырып табылмады. Басқа сөз жазып көріңіз (мысалы: Ботай, Атлах, 1465).</div>`;
+      } else {
+        box.innerHTML = matches.map(n => `
+          <button onclick="openNodeOnMap('${n.id}')" class="w-full p-3.5 text-left hover:bg-slate-900 flex items-center justify-between gap-3 transition">
+            <div>
+              <div class="font-bold text-white text-sm sm:text-base">${n.icon} ${n.title}</div>
+              <div class="text-xs text-slate-400 line-clamp-1">${n.summary[0]}</div>
+            </div>
+            <span class="text-xs font-bold text-sky-400 whitespace-nowrap">Ашу →</span>
+          </button>
+        `).join('');
+      }
+      box.classList.remove('hidden');
+    }
+
+    function openNodeOnMap(nodeId) {
+      switchTab('map');
+      setTimeout(() => selectNode(nodeId), 80);
+    }
+
+    // Did You Know Carousel
+    let dykIndex = 0;
+    function renderDyk() {
+      const item = DYK_ITEMS[dykIndex];
+      document.getElementById('dykCounter').textContent = `${dykIndex + 1} / ${DYK_ITEMS.length}`;
+      document.getElementById('dykIcon').textContent = item.icon;
+      document.getElementById('dykTitle').textContent = item.title;
+      document.getElementById('dykText').textContent = item.text;
+      document.getElementById('dykOpenNodeBtn').onclick = () => openNodeOnMap(item.nodeId);
+    }
+    function nextDyk() { dykIndex = (dykIndex + 1) % DYK_ITEMS.length; renderDyk(); }
+    function prevDyk() { dykIndex = (dykIndex - 1 + DYK_ITEMS.length) % DYK_ITEMS.length; renderDyk(); }
+
+    // 8 Golden Facts
+    function renderGoldenFacts() {
+      const grid = document.getElementById('goldenFactsGrid');
+      grid.innerHTML = GOLDEN_FACTS.map(f => `
+        <div onclick="openNodeOnMap('${f.nodeId}')" class="glass-card glass-card-hover p-5 rounded-2xl cursor-pointer flex flex-col justify-between space-y-3">
+          <div>
+            <span class="text-xs font-bold text-amber-300">${f.year}</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-white mt-1">${f.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">${f.desc}</p>
+          </div>
+          <div class="text-xs font-bold text-sky-400">Толық оқу →</div>
+        </div>
+      `).join('');
+    }
+
+    // Home 3-Minute Blitz (5 random questions)
+    let blitzQuestions = [];
+    let blitzIdx = 0;
+    let blitzScore = 0;
+    let blitzAnswered = false;
+
+    function initHomeBlitz() {
+      const shuffled = [...ALL_QUIZ_QUESTIONS].sort(() => Math.random() - 0.5);
+      blitzQuestions = shuffled.slice(0, 5);
+      blitzIdx = 0;
+      blitzScore = 0;
+      blitzAnswered = false;
+      renderHomeBlitz();
+    }
+
+    function renderHomeBlitz() {
+      const container = document.getElementById('homeBlitzBody');
+      if (blitzIdx >= blitzQuestions.length) {
+        container.innerHTML = `
+          <div class="p-5 rounded-2xl bg-slate-900/90 border border-emerald-400/30 text-center space-y-3">
+            <div class="text-3xl">🎯</div>
+            <div class="text-xl font-black text-white">Блиц аяқталды! Нәтиже: ${blitzScore} / 5</div>
+            <p class="text-sm text-slate-300">Керемет! Толық 100 сұрақтық тестке өтіп, біліміңді одан әрі шыңда.</p>
+            <div class="flex justify-center gap-2">
+              <button onclick="initHomeBlitz()" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-sm">Қайта ойнау</button>
+              <button onclick="switchTab('quiz')" class="px-4 py-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 font-bold text-sm">100 сұрақтық Квиз →</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const item = blitzQuestions[blitzIdx];
+      container.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-bold text-slate-400">
+          <span>Сұрақ ${blitzIdx + 1} / 5</span>
+          <span class="text-emerald-400">Ұпай: ${blitzScore}</span>
+        </div>
+        <div class="text-base sm:text-lg font-extrabold text-white leading-snug">${item.q}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${item.opts.map((opt, idx) => `
+            <button onclick="answerHomeBlitz(${idx})" id="blitzOpt-${idx}" class="p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-left text-xs sm:text-sm font-semibold text-slate-200 transition">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div id="blitzFeedback" class="hidden text-xs sm:text-sm p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-300"></div>
+      `;
+    }
+
+    function answerHomeBlitz(chosenIdx) {
+      if (blitzAnswered) return;
+      blitzAnswered = true;
+      const item = blitzQuestions[blitzIdx];
+      const isCorrect = chosenIdx === item.ans;
+
+      if (isCorrect) {
+        blitzScore++;
+      } else {
+        recordMistake(item);
+      }
+
+      item.opts.forEach((_, idx) => {
+        const btn = document.getElementById(`blitzOpt-${idx}`);
+        if (!btn) return;
+        if (idx === item.ans) {
+          btn.className = 'p-3 rounded-xl bg-emerald-500/25 border border-emerald-400 text-left text-xs sm:text-sm font-bold text-emerald-200';
+        } else if (idx === chosenIdx) {
+          btn.className = 'p-3 rounded-xl bg-rose-500/25 border border-rose-400 text-left text-xs sm:text-sm font-bold text-rose-200';
+        }
+      });
+
+      const fb = document.getElementById('blitzFeedback');
+      fb.classList.remove('hidden');
+      fb.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span>${isCorrect ? '✅ Дұрыс!' : '❌ Қате!'} ${item.exp}</span>
+          <button onclick="nextHomeBlitz()" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs whitespace-nowrap ml-2">Келесі →</button>
+        </div>
+      `;
+    }
+
+    function nextHomeBlitz() {
+      blitzIdx++;
+      blitzAnswered = false;
+      renderHomeBlitz();
+    }
+
+    // ---------------------------------------------------------
+    // 10. INTERACTIVE COSMIC CONSTELLATION CANVAS & DRAWER
+    // ---------------------------------------------------------
+    const canvas = document.getElementById('constellationCanvas');
+    const ctx = canvas.getContext('2d');
+    let cam = { x: 0, y: 0, zoom: 0.72, targetX: 0, targetY: 0, targetZoom: 0.72 };
+    let isDragging = false;
+    let dragStart = { x: 0, y: 0 };
+    let hasDragged = false;
+    let selectedNodeId = null;
+    let hoveredNodeId = null;
+    let currentEraFilter = 'all';
+    let bgStars = [];
+    let animTime = 0;
+
+    function initBgStars() {
+      bgStars = Array.from({ length: 140 }, () => ({
+        x: Math.random() * 2400 - 200,
+        y: Math.random() * 900 - 200,
+        r: Math.random() * 1.6 + 0.4,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width || window.innerWidth;
+      canvas.height = rect.height || (window.innerHeight - 64);
+    }
+
+    function resetMapCamera() {
+      const w = canvas.width || window.innerWidth;
+      const h = canvas.height || 600;
+      const fitZoom = Math.min(w / 1450, h / 520, 0.88);
+      cam.targetZoom = Math.max(0.42, fitZoom);
+      cam.targetX = (w / 2) - 820 * cam.targetZoom;
+      cam.targetY = (h / 2) - 230 * cam.targetZoom;
+    }
+
+    function setEraFilter(era) {
+      currentEraFilter = era;
+      document.querySelectorAll('.era-btn').forEach(btn => {
+        if (btn.dataset.era === era) {
+          btn.className = 'era-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition';
+        } else {
+          btn.className = 'era-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800 transition';
+        }
+      });
+    }
+
+    // Collect upstream ancestors and downstream descendants
+    function getCausalSets(nodeId) {
+      const ancestors = new Set();
+      const descendants = new Set();
+      if (!nodeId || !NODE_MAP[nodeId]) return { ancestors, descendants };
+
+      function walkUp(id) {
+        NODE_MAP[id].parents.forEach(pid => {
+          if (!ancestors.has(pid)) {
+            ancestors.add(pid);
+            walkUp(pid);
+          }
+        });
+      }
+      function walkDown(id) {
+        NODE_MAP[id].children.forEach(cid => {
+          if (!descendants.has(cid)) {
+            descendants.add(cid);
+            walkDown(cid);
+          }
+        });
+      }
+      walkUp(nodeId);
+      walkDown(nodeId);
+      return { ancestors, descendants };
+    }
+
+    function renderConstellationLoop() {
+      animTime += 0.025;
+      if (!document.getElementById('tab-map').classList.contains('hidden')) {
+        // Smooth camera interpolation
+        cam.x += (cam.targetX - cam.x) * 0.1;
+        cam.y += (cam.targetY - cam.y) * 0.1;
+        cam.zoom += (cam.targetZoom - cam.zoom) * 0.1;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        ctx.save();
+        ctx.translate(cam.x, cam.y);
+        ctx.scale(cam.zoom, cam.zoom);
+
+        // Background twinkling stars
+        bgStars.forEach(s => {
+          const alpha = 0.25 + 0.35 * Math.sin(animTime + s.phase);
+          ctx.fillStyle = `rgba(226, 232, 240, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        const { ancestors, descendants } = getCausalSets(selectedNodeId);
+
+        // Draw Neural Links
+        NODES.forEach(node => {
+          node.children.forEach(childId => {
+            const child = NODE_MAP[childId];
+            if (!child) return;
+
+            let stroke = 'rgba(148, 163, 184, 0.22)';
+            let lineWidth = 1.6;
+            let isHighlighted = false;
+
+            if (selectedNodeId) {
+              if ((ancestors.has(node.id) || node.id === selectedNodeId) && (ancestors.has(child.id) || child.id === selectedNodeId) && child.id !== selectedNodeId ? false : (ancestors.has(node.id) && (ancestors.has(child.id) || child.id === selectedNodeId))) {
+                stroke = 'rgba(251, 191, 36, 0.85)'; // Gold upstream
+                lineWidth = 3.2;
+                isHighlighted = true;
+              } else if ((node.id === selectedNodeId || descendants.has(node.id)) && descendants.has(child.id)) {
+                stroke = 'rgba(56, 189, 248, 0.9)'; // Cyan downstream
+                lineWidth = 3.2;
+                isHighlighted = true;
+              } else {
+                stroke = 'rgba(148, 163, 184, 0.08)';
+              }
+            }
+
+            const midX = (node.x + child.x) / 2;
+            const midY = (node.y + child.y) / 2 - 22;
+
+            ctx.beginPath();
+            ctx.moveTo(node.x, node.y);
+            ctx.quadraticCurveTo(midX, midY, child.x, child.y);
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = lineWidth;
+            ctx.stroke();
+
+            // Traveling energy pulse along highlighted lines
+            if (isHighlighted) {
+              const t = (animTime * 0.35) % 1;
+              const px = (1 - t) * (1 - t) * node.x + 2 * (1 - t) * t * midX + t * t * child.x;
+              const py = (1 - t) * (1 - t) * node.y + 2 * (1 - t) * t * midY + t * t * child.y;
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath();
+              ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+        });
+
+        // Draw Star Nodes
+        NODES.forEach(node => {
+          const matchesEra = currentEraFilter === 'all' || node.era === currentEraFilter;
+          const isSelected = node.id === selectedNodeId;
+          const isHovered = node.id === hoveredNodeId;
+          const isAncestor = ancestors.has(node.id);
+          const isDescendant = descendants.has(node.id);
+
+          let alpha = matchesEra ? 1 : 0.22;
+          if (selectedNodeId && !isSelected && !isAncestor && !isDescendant) {
+            alpha = 0.25;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+
+          let coreColor = '#38bdf8';
+          if (node.era === 'ancient' || node.era === 'saka_hun') coreColor = '#fbbf24';
+          if (node.era === 'turkic') coreColor = '#34d399';
+          if (node.era === 'modern') coreColor = '#a855f7';
+          if (isAncestor) coreColor = '#fbbf24';
+          if (isDescendant) coreColor = '#38bdf8';
+          if (isSelected) coreColor = '#ffffff';
+
+          const radius = isSelected ? 24 : isHovered ? 21 : 18;
+
+          // Outer Glow
+          const grad = ctx.createRadialGradient(node.x, node.y, 4, node.x, node.y, radius * 2.1);
+          grad.addColorStop(0, coreColor);
+          grad.addColorStop(1, 'rgba(6, 9, 19, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, radius * 2.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Node Circle
+          ctx.fillStyle = '#0f172a';
+          ctx.strokeStyle = coreColor;
+          ctx.lineWidth = isSelected ? 3.5 : 2.2;
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Emoji Icon
+          ctx.font = '18px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(node.icon, node.x, node.y + 1);
+
+          // Title Label
+          ctx.font = `${isSelected ? '800' : '700'} 13px Inter, sans-serif`;
+          ctx.fillStyle = isSelected ? '#fde047' : '#f8fafc';
+          ctx.fillText(node.title, node.x, node.y + radius + 16);
+
+          // Year Sub-label
+          ctx.font = '500 10px Inter, sans-serif';
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillText(node.year, node.x, node.y + radius + 30);
+
+          ctx.restore();
+        });
+
+        ctx.restore();
+      }
+      requestAnimationFrame(renderConstellationLoop);
+    }
+
+    // Canvas Mouse & Touch Interactions
+    function getCanvasWorldCoords(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const sx = clientX - rect.left;
+      const sy = clientY - rect.top;
+      return {
+        x: (sx - cam.x) / cam.zoom,
+        y: (sy - cam.y) / cam.zoom
+      };
+    }
+
+    function findNodeAt(wx, wy) {
+      for (let i = NODES.length - 1; i >= 0; i--) {
+        const n = NODES[i];
+        const dist = Math.hypot(wx - n.x, wy - n.y);
+        if (dist <= 28) return n;
+      }
+      return null;
+    }
+
+    canvas.addEventListener('mousedown', e => {
+      isDragging = true;
+      hasDragged = false;
+      dragStart = { x: e.clientX - cam.targetX, y: e.clientY - cam.targetY };
+    });
+
+    window.addEventListener('mousemove', e => {
+      if (document.getElementById('tab-map').classList.contains('hidden')) return;
+      if (isDragging) {
+        hasDragged = true;
+        cam.targetX = e.clientX - dragStart.x;
+        cam.targetY = e.clientY - dragStart.y;
+      } else {
+        const w = getCanvasWorldCoords(e.clientX, e.clientY);
+        const hit = findNodeAt(w.x, w.y);
+        hoveredNodeId = hit ? hit.id : null;
+        canvas.style.cursor = hit ? 'pointer' : 'grab';
+      }
+    });
+
+    window.addEventListener('mouseup', e => {
+      if (!isDragging) return;
+      isDragging = false;
+      if (!hasDragged) {
+        const w = getCanvasWorldCoords(e.clientX, e.clientY);
+        const hit = findNodeAt(w.x, w.y);
+        if (hit) selectNode(hit.id);
+      }
+    });
+
+    canvas.addEventListener('wheel', e => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.12 : 0.89;
+      const newZoom = Math.min(1.6, Math.max(0.35, cam.targetZoom * factor));
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      cam.targetX = mx - (mx - cam.targetX) * (newZoom / cam.targetZoom);
+      cam.targetY = my - (my - cam.targetY) * (newZoom / cam.targetZoom);
+      cam.targetZoom = newZoom;
+    }, { passive: false });
+
+    // Touch support for Canvas
+    canvas.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) {
+        const t = e.touches[0];
+        isDragging = true;
+        hasDragged = false;
+        dragStart = { x: t.clientX - cam.targetX, y: t.clientY - cam.targetY };
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', e => {
+      if (isDragging && e.touches.length === 1) {
+        const t = e.touches[0];
+        hasDragged = true;
+        cam.targetX = t.clientX - dragStart.x;
+        cam.targetY = t.clientY - dragStart.y;
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', e => {
+      if (isDragging && !hasDragged && e.changedTouches.length === 1) {
+        const t = e.changedTouches[0];
+        const w = getCanvasWorldCoords(t.clientX, t.clientY);
+        const hit = findNodeAt(w.x, w.y);
+        if (hit) selectNode(hit.id);
+      }
+      isDragging = false;
+    });
+
+    // Select Star & Open Drawer
+    function selectNode(nodeId) {
+      const node = NODE_MAP[nodeId];
+      if (!node) return;
+      stopKaraokeReader();
+      selectedNodeId = nodeId;
+
+      // Smoothly fly camera to node (offset left on desktop so drawer doesn't cover it)
+      const isDesktop = window.innerWidth >= 640;
+      const offsetX = isDesktop ? (canvas.width - 500) / 2 : canvas.width / 2;
+      const offsetY = canvas.height / 2;
+      cam.targetZoom = 1.05;
+      cam.targetX = offsetX - node.x * cam.targetZoom;
+      cam.targetY = offsetY - node.y * cam.targetZoom;
+
+      // Mark topic as read
+      if (!appState.readTopics.includes(nodeId)) {
+        appState.readTopics.push(nodeId);
+        saveState();
+      }
+
+      // Populate Drawer
+      document.getElementById('drawerEraBadge').textContent = node.eraLabel;
+      document.getElementById('drawerYearBadge').textContent = node.year;
+      document.getElementById('drawerTitle').textContent = `${node.icon} ${node.title}`;
+      document.getElementById('drawerSvgContainer').innerHTML = node.svg;
+
+      // Bookmark icon
+      const isBm = appState.bookmarks.includes(nodeId);
+      document.getElementById('drawerBookmarkBtn').textContent = isBm ? '⭐' : '☆';
+
+      // Karaoke Sentences
+      const summaryBox = document.getElementById('drawerSummarySentences');
+      summaryBox.innerHTML = node.summary.map((sent, idx) => `
+        <p id="karaokeSent-${idx}" class="p-1.5 rounded transition">${sent}</p>
+      `).join('');
+
+      // Dates Table
+      document.getElementById('drawerDatesTable').innerHTML = node.dates.map(d => `
+        <div class="px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
+          <span class="font-extrabold text-amber-300 whitespace-nowrap">${d.year}</span>
+          <span class="text-slate-200 text-right">${d.event}</span>
+        </div>
+      `).join('');
+
+      // UBT Facts
+      document.getElementById('drawerUbtFacts').innerHTML = node.ubtFacts.map(f => `
+        <li class="flex items-start gap-2">
+          <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+          <span>${f}</span>
+        </li>
+      `).join('');
+
+      // Memory Hack
+      document.getElementById('drawerMemoryHack').textContent = node.memoryHack;
+
+      // Parents & Children
+      const parentsEl = document.getElementById('drawerParentsList');
+      parentsEl.innerHTML = node.parents.length
+        ? node.parents.map(pid => `<button onclick="selectNode('${pid}')" class="px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 text-xs font-bold transition">${NODE_MAP[pid].icon} ${NODE_MAP[pid].title}</button>`).join('')
+        : `<span class="text-xs text-slate-400">Ең алғашқы бастау нүктесі</span>`;
+
+      const childrenEl = document.getElementById('drawerChildrenList');
+      childrenEl.innerHTML = node.children.length
+        ? node.children.map(cid => `<button onclick="selectNode('${cid}')" class="px-2.5 py-1 rounded-lg bg-sky-400/20 hover:bg-sky-400/30 text-sky-200 text-xs font-bold transition">${NODE_MAP[cid].icon} ${NODE_MAP[cid].title}</button>`).join('')
+        : `<span class="text-xs text-slate-400">Қазіргі заманның ең озық жетістігі</span>`;
+
+      document.getElementById('starDrawer').classList.remove('hidden');
+      document.getElementById('drawerScrollBody').scrollTop = 0;
+    }
+
+    function closeStarDrawer() {
+      stopKaraokeReader();
+      selectedNodeId = null;
+      document.getElementById('starDrawer').classList.add('hidden');
+    }
+
+    function navigateNodeStep(dir) {
+      const idx = NODES.findIndex(n => n.id === selectedNodeId);
+      const nextIdx = (idx + dir + NODES.length) % NODES.length;
+      selectNode(NODES[nextIdx].id);
+    }
+
+    function toggleDrawerBookmark() {
+      if (!selectedNodeId) return;
+      const idx = appState.bookmarks.indexOf(selectedNodeId);
+      if (idx === -1) {
+        appState.bookmarks.push(selectedNodeId);
+        document.getElementById('drawerBookmarkBtn').textContent = '⭐';
+        showToast('⭐ Тақырып таңдаулыларға сақталды!');
+      } else {
+        appState.bookmarks.splice(idx, 1);
+        document.getElementById('drawerBookmarkBtn').textContent = '☆';
+        showToast('Таңдаулылардан алынды');
+      }
+      saveState();
+    }
+
+    // Auto-Tour
+    let autoTourInterval = null;
+    let autoTourStep = 0;
+
+    function toggleAutoTour() {
+      if (autoTourInterval) {
+        stopAutoTour();
+      } else {
+        document.getElementById('autoTourLabel').textContent = 'Тоқтату';
+        autoTourStep = selectedNodeId ? NODES.findIndex(n => n.id === selectedNodeId) : 0;
+        selectNode(NODES[autoTourStep].id);
+        autoTourInterval = setInterval(() => {
+          autoTourStep = (autoTourStep + 1) % NODES.length;
+          selectNode(NODES[autoTourStep].id);
+        }, 4200);
+      }
+    }
+
+    function stopAutoTour() {
+      if (autoTourInterval) {
+        clearInterval(autoTourInterval);
+        autoTourInterval = null;
+      }
+      const lbl = document.getElementById('autoTourLabel');
+      if (lbl) lbl.textContent = 'Авто-тур';
+    }
+
+    // ---------------------------------------------------------
+    // 11. SMART KARAOKE READER (WITH SOFT WEB AUDIO CHIMES)
+    // ---------------------------------------------------------
+    let karaokeTimer = null;
+    let karaokeSpeed = 1;
+    let audioCtx = null;
+
+    function playSoftChime(freq = 520) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.35);
+      } catch (e) { /* ignore */ }
+    }
+
+    function setKaraokeSpeed(spd) {
+      karaokeSpeed = spd;
+      document.getElementById('speed1Btn').className = spd === 1
+        ? 'px-2 py-1 rounded-lg bg-sky-500/25 text-sky-300 font-bold'
+        : 'px-2 py-1 rounded-lg bg-slate-800 text-slate-300 font-bold';
+      document.getElementById('speed13Btn').className = spd === 1.3
+        ? 'px-2 py-1 rounded-lg bg-sky-500/25 text-sky-300 font-bold'
+        : 'px-2 py-1 rounded-lg bg-slate-800 text-slate-300 font-bold';
+    }
+
+    function toggleKaraokeReader() {
+      if (karaokeTimer) {
+        stopKaraokeReader();
+        return;
+      }
+      if (!selectedNodeId) return;
+      const node = NODE_MAP[selectedNodeId];
+      let idx = 0;
+      document.getElementById('karaokeBtnText').textContent = '⏹ Тоқтату';
+
+      // Optional native Kazakh TTS ONLY if real kk-KZ voice is installed
+      let nativeKkVoice = null;
+      if ('speechSynthesis' in window) {
+        const voices = window.speechSynthesis.getVoices();
+        nativeKkVoice = voices.find(v => v.lang.toLowerCase().includes('kk'));
+      }
+
+      function highlightSentence() {
+        document.querySelectorAll('[id^="karaokeSent-"]').forEach(el => el.classList.remove('karaoke-active'));
+        if (idx >= node.summary.length) {
+          stopKaraokeReader();
+          return;
+        }
+        const el = document.getElementById(`karaokeSent-${idx}`);
+        if (el) {
+          el.classList.add('karaoke-active');
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        playSoftChime(480 + idx * 60);
+
+        if (nativeKkVoice) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(node.summary[idx]);
+          u.voice = nativeKkVoice;
+          u.rate = karaokeSpeed;
+          window.speechSynthesis.speak(u);
+        }
+
+        const duration = Math.max(2600, (node.summary[idx].length * 48) / karaokeSpeed);
+        idx++;
+        karaokeTimer = setTimeout(highlightSentence, duration);
+      }
+
+      highlightSentence();
+    }
+
+    function stopKaraokeReader() {
+      if (karaokeTimer) {
+        clearTimeout(karaokeTimer);
+        karaokeTimer = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.querySelectorAll('[id^="karaokeSent-"]').forEach(el => el.classList.remove('karaoke-active'));
+      const btnText = document.getElementById('karaokeBtnText');
+      if (btnText) btnText.textContent = 'Ақылды Караоке-оқу';
+    }
+
+    // ---------------------------------------------------------
+    // 12. 100 FLASHCARDS LOGIC
+    // ---------------------------------------------------------
+    let currentFcChapter = 'fc1';
+    let currentFcIndex = 0;
+
+    function getFilteredFlashcards() {
+      return ALL_FLASHCARDS.filter(c => c.ch === currentFcChapter);
+    }
+
+    function renderFlashcardPills() {
+      const box = document.getElementById('fcChapterPills');
+      box.innerHTML = FLASHCARD_CHAPTERS.map(ch => `
+        <button onclick="selectFcChapter('${ch.id}')" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition ${
+          ch.id === currentFcChapter
+            ? 'bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20'
+            : 'glass-card text-slate-300 hover:text-white'
+        }">
+          ${ch.title}
+        </button>
+      `).join('');
+    }
+
+    function selectFcChapter(chId) {
+      currentFcChapter = chId;
+      currentFcIndex = 0;
+      document.getElementById('fcCardInner').classList.remove('is-flipped');
+      renderFlashcardPills();
+      renderFlashcardUI();
+    }
+
+    function renderFlashcardUI() {
+      renderFlashcardPills();
+      const list = getFilteredFlashcards();
+      const card = list[currentFcIndex] || list[0];
+      if (!card) return;
+
+      document.getElementById('fcCurrentIndexText').textContent = `${currentFcIndex + 1} / ${list.length}`;
+      document.getElementById('fcLearnedCountText').textContent = `${appState.learnedFlashcards.length} / ${ALL_FLASHCARDS.length}`;
+      document.getElementById('fcProgressBar').style.width = `${Math.round(((currentFcIndex + 1) / list.length) * 100)}%`;
+
+      const chObj = FLASHCARD_CHAPTERS.find(c => c.id === card.ch);
+      document.getElementById('fcCardChapterTag').textContent = chObj ? chObj.title.split(':')[0] : 'Тарау';
+
+      const isLearned = appState.learnedFlashcards.includes(card.id);
+      document.getElementById('fcCardStatusTag').textContent = isLearned ? '✅ Жатталған' : 'Аудару үшін басыңыз 🔄';
+      document.getElementById('fcCardStatusTag').className = isLearned ? 'text-emerald-400 font-bold' : 'text-slate-400';
+
+      document.getElementById('fcQuestionText').textContent = card.q;
+      document.getElementById('fcAnswerText').textContent = card.a;
+      document.getElementById('fcHintText').textContent = `💡 Кілт сөз: ${card.hint}`;
+    }
+
+    function flipFlashcard() {
+      document.getElementById('fcCardInner').classList.toggle('is-flipped');
+    }
+
+    function nextFlashcard() {
+      const list = getFilteredFlashcards();
+      document.getElementById('fcCardInner').classList.remove('is-flipped');
+      currentFcIndex = (currentFcIndex + 1) % list.length;
+      renderFlashcardUI();
+    }
+
+    function prevFlashcard() {
+      const list = getFilteredFlashcards();
+      document.getElementById('fcCardInner').classList.remove('is-flipped');
+      currentFcIndex = (currentFcIndex - 1 + list.length) % list.length;
+      renderFlashcardUI();
+    }
+
+    function markFlashcard(learned) {
+      const list = getFilteredFlashcards();
+      const card = list[currentFcIndex];
+      if (!card) return;
+      if (learned) {
+        if (!appState.learnedFlashcards.includes(card.id)) {
+          appState.learnedFlashcards.push(card.id);
+        }
+        showToast('✅ Карточка «Жатталды» деп белгіленді!');
+      } else {
+        appState.learnedFlashcards = appState.learnedFlashcards.filter(id => id !== card.id);
+        showToast('🔄 Қайталау тізімінде қалды');
+      }
+      saveState();
+      nextFlashcard();
+    }
+
+    // Keyboard shortcuts for Flashcards
+    window.addEventListener('keydown', e => {
+      if (document.getElementById('tab-flashcards').classList.contains('hidden')) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipFlashcard();
+      } else if (e.code === 'ArrowRight') {
+        nextFlashcard();
+      } else if (e.code === 'ArrowLeft') {
+        prevFlashcard();
+      }
+    });
+
+    // ---------------------------------------------------------
+    // 13. 100 UNT QUIZ ENGINE
+    // ---------------------------------------------------------
+    let activeQuizQuestions = [];
+    let activeQuizIndex = 0;
+    let activeQuizScore = 0;
+    let activeQuizAnswered = false;
+    let activeQuizShuffledOpts = [];
+
+    function renderQuizChaptersGrid() {
+      const grid = document.getElementById('quizChaptersGrid');
+      grid.innerHTML = QUIZ_CHAPTERS.map(ch => `
+        <button onclick="startQuizMode('${ch.id}')" class="glass-card glass-card-hover p-5 rounded-2xl text-left flex items-center justify-between gap-3">
+          <div>
+            <div class="font-extrabold text-white text-base sm:text-lg">${ch.title}</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">${ch.desc}</div>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-sky-500/20 text-sky-300 text-xs font-bold whitespace-nowrap">20 сұрақ →</span>
+        </button>
+      `).join('');
+    }
+
+    function startQuizMode(mode) {
+      let pool = [];
+      let title = '';
+      if (mode === 'random20') {
+        pool = [...ALL_QUIZ_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 20);
+        title = '⚡ Кездейсоқ 20 сұрақ';
+      } else if (mode === 'marathon100') {
+        pool = [...ALL_QUIZ_QUESTIONS];
+        title = '🏆 100 сұрақтық ҰБТ Марафоны';
+      } else {
+        pool = ALL_QUIZ_QUESTIONS.filter(q => q.ch === mode);
+        const chObj = QUIZ_CHAPTERS.find(c => c.id === mode);
+        title = chObj ? chObj.title : 'ҰБТ Квиз';
+      }
+
+      activeQuizQuestions = pool;
+      activeQuizIndex = 0;
+      activeQuizScore = 0;
+
+      document.getElementById('quizSetupView').classList.add('hidden');
+      document.getElementById('quizResultView').classList.add('hidden');
+      document.getElementById('quizActiveView').classList.remove('hidden');
+
+      document.getElementById('quizModeTitle').textContent = title;
+      document.getElementById('quizTotalNum').textContent = pool.length;
+      renderCurrentQuizQuestion();
+    }
+
+    function renderCurrentQuizQuestion() {
+      activeQuizAnswered = false;
+      const item = activeQuizQuestions[activeQuizIndex];
+      document.getElementById('quizQuestionNum').textContent = activeQuizIndex + 1;
+      document.getElementById('quizScoreText').textContent = activeQuizScore;
+      document.getElementById('quizQuestionText').textContent = item.q;
+
+      // Shuffle options while tracking the correct answer
+      const indexedOpts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      activeQuizShuffledOpts = indexedOpts.sort(() => Math.random() - 0.5);
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('quizOptionsContainer').innerHTML = activeQuizShuffledOpts.map((opt, idx) => `
+        <button onclick="selectQuizOption(${idx})" id="qOptBtn-${idx}" class="w-full p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-left flex items-center gap-3.5 transition">
+          <span class="w-8 h-8 rounded-xl bg-slate-800 text-sky-300 font-black text-sm flex items-center justify-center shrink-0">${letters[idx]}</span>
+          <span class="text-sm sm:text-base font-semibold text-slate-100">${opt.text}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('quizExplanationBox').classList.add('hidden');
+      document.getElementById('quizNextBtn').classList.add('hidden');
+    }
+
+    function selectQuizOption(chosenIdx) {
+      if (activeQuizAnswered) return;
+      activeQuizAnswered = true;
+      const item = activeQuizQuestions[activeQuizIndex];
+      const chosen = activeQuizShuffledOpts[chosenIdx];
+
+      if (chosen.isCorrect) {
+        activeQuizScore++;
+        document.getElementById('quizScoreText').textContent = activeQuizScore;
+        if (activeQuizScore > appState.bestQuizScore) {
+          appState.bestQuizScore = activeQuizScore;
+          saveState();
+        }
+      } else {
+        recordMistake(item);
+      }
+
+      activeQuizShuffledOpts.forEach((opt, idx) => {
+        const btn = document.getElementById(`qOptBtn-${idx}`);
+        if (opt.isCorrect) {
+          btn.className = 'w-full p-4 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-left flex items-center gap-3.5';
+        } else if (idx === chosenIdx) {
+          btn.className = 'w-full p-4 rounded-2xl bg-rose-500/20 border-2 border-rose-400 text-left flex items-center gap-3.5';
+        }
+      });
+
+      const fbTitle = document.getElementById('quizFeedbackTitle');
+      fbTitle.textContent = chosen.isCorrect ? '✅ Дұрыс жауап!' : '❌ Қате жауап (Қателер дәптеріне сақталды)';
+      fbTitle.className = chosen.isCorrect ? 'font-extrabold text-base text-emerald-400' : 'font-extrabold text-base text-rose-400';
+      document.getElementById('quizExplanationText').textContent = item.exp;
+
+      document.getElementById('quizExplanationBox').classList.remove('hidden');
+      document.getElementById('quizNextBtn').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      activeQuizIndex++;
+      if (activeQuizIndex >= activeQuizQuestions.length) {
+        showQuizResult();
+      } else {
+        renderCurrentQuizQuestion();
+      }
+    }
+
+    function showQuizResult() {
+      document.getElementById('quizActiveView').classList.add('hidden');
+      document.getElementById('quizResultView').classList.remove('hidden');
+
+      const total = activeQuizQuestions.length;
+      document.getElementById('quizFinalScoreBig').textContent = `${activeQuizScore} / ${total}`;
+      const pct = Math.round((activeQuizScore / total) * 100);
+      let comment = 'Жақсы бастама! Флеш-карталар мен Қателер дәптерін қайталап, нәтижеңді 100%-ға жеткіз!';
+      if (pct >= 85) comment = 'Керемет нәтиже! Сен ҰБТ-ға өте жоғары деңгейде дайынсың!';
+      else if (pct >= 60) comment = 'Жарайсың! Білімің жақсы, бірақ бірнеше датаны тағы бекітіп ал.';
+      document.getElementById('quizResultComment').textContent = comment;
+    }
+
+    function exitQuizToMenu() {
+      document.getElementById('quizActiveView').classList.add('hidden');
+      document.getElementById('quizResultView').classList.add('hidden');
+      document.getElementById('quizSetupView').classList.remove('hidden');
+    }
+
+    // ---------------------------------------------------------
+    // 14. MATCHING GAME (СӘЙКЕСТЕНДІРУ)
+    // ---------------------------------------------------------
+    let matchChapter = 'q1';
+    let matchSelectedLeft = null;
+    let matchSolvedCount = 0;
+    let matchTimerSec = 0;
+    let matchTimerInterval = null;
+
+    function renderMatchPills() {
+      const box = document.getElementById('matchChapterPills');
+      box.innerHTML = QUIZ_CHAPTERS.map(ch => `
+        <button onclick="selectMatchChapter('${ch.id}')" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition ${
+          ch.id === matchChapter
+            ? 'bg-amber-400 text-slate-950'
+            : 'glass-card text-slate-300 hover:text-white'
+        }">
+          ${ch.title.split(':')[0]}
+        </button>
+      `).join('');
+    }
+
+    function selectMatchChapter(chId) {
+      matchChapter = chId;
+      initMatchingGame();
+    }
+
+    function initMatchingGame() {
+      renderMatchPills();
+      clearInterval(matchTimerInterval);
+      matchTimerSec = 0;
+      matchSolvedCount = 0;
+      matchSelectedLeft = null;
+      document.getElementById('matchTimer').textContent = '0';
+      document.getElementById('matchVictoryBanner').classList.add('hidden');
+
+      matchTimerInterval = setInterval(() => {
+        matchTimerSec++;
+        const el = document.getElementById('matchTimer');
+        if (el) el.textContent = matchTimerSec;
+      }, 1000);
+
+      const pairs = MATCH_SETS[matchChapter] || MATCH_SETS.q1;
+      const leftItems = pairs.map((p, idx) => ({ idx, text: p.left })).sort(() => Math.random() - 0.5);
+      const rightItems = pairs.map((p, idx) => ({ idx, text: p.right })).sort(() => Math.random() - 0.5);
+
+      document.getElementById('matchLeftCol').innerHTML = leftItems.map(item => `
+        <button id="mLeft-${item.idx}" onclick="clickMatchLeft(${item.idx})" class="w-full p-4 rounded-2xl glass-card hover:border-sky-400 text-left font-bold text-sm sm:text-base text-white transition">
+          ${item.text}
+        </button>
+      `).join('');
+
+      document.getElementById('matchRightCol').innerHTML = rightItems.map(item => `
+        <button id="mRight-${item.idx}" onclick="clickMatchRight(${item.idx})" class="w-full p-4 rounded-2xl glass-card hover:border-amber-400 text-left font-semibold text-sm sm:text-base text-slate-200 transition">
+          ${item.text}
+        </button>
+      `).join('');
+    }
+
+    function clickMatchLeft(idx) {
+      const btn = document.getElementById(`mLeft-${idx}`);
+      if (!btn || btn.disabled) return;
+      document.querySelectorAll('[id^="mLeft-"]').forEach(b => {
+        if (!b.disabled) b.classList.remove('border-sky-400', 'bg-sky-500/25');
+      });
+      matchSelectedLeft = idx;
+      btn.classList.add('border-sky-400', 'bg-sky-500/25');
+    }
+
+    function clickMatchRight(rightIdx) {
+      const rBtn = document.getElementById(`mRight-${rightIdx}`);
+      if (!rBtn || rBtn.disabled) return;
+      if (matchSelectedLeft === null) {
+        showToast('Алдымен сол жақтан оқиғаны таңдаңыз!');
+        return;
+      }
+
+      if (matchSelectedLeft === rightIdx) {
+        const lBtn = document.getElementById(`mLeft-${matchSelectedLeft}`);
+        lBtn.disabled = true;
+        rBtn.disabled = true;
+        lBtn.className = 'w-full p-4 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-left font-bold text-sm sm:text-base text-emerald-300 opacity-75';
+        rBtn.className = 'w-full p-4 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-left font-semibold text-sm sm:text-base text-emerald-300 opacity-75';
+        matchSelectedLeft = null;
+        matchSolvedCount++;
+
+        const totalPairs = (MATCH_SETS[matchChapter] || MATCH_SETS.q1).length;
+        if (matchSolvedCount === totalPairs) {
+          clearInterval(matchTimerInterval);
+          document.getElementById('matchVictoryText').textContent = `Сіз барлық ${totalPairs} жұпты ${matchTimerSec} секунд ішінде сәйкестендірдіңіз!`;
+          document.getElementById('matchVictoryBanner').classList.remove('hidden');
+        }
+      } else {
+        rBtn.classList.add('border-rose-500', 'bg-rose-500/20');
+        setTimeout(() => rBtn.classList.remove('border-rose-500', 'bg-rose-500/20'), 450);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 15. CHRONOLOGY DATES & MISTAKE NOTEBOOK
+    // ---------------------------------------------------------
+    let hideDatesMode = false;
+
+    function switchDatesSubTab(sub) {
+      const isChron = sub === 'chronology';
+      document.getElementById('chronologySubView').classList.toggle('hidden', !isChron);
+      document.getElementById('mistakesSubView').classList.toggle('hidden', isChron);
+      document.getElementById('toggleHideDatesBtn').classList.toggle('hidden', !isChron);
+
+      document.getElementById('subTabDatesBtn').className = isChron
+        ? 'px-4 py-2.5 rounded-2xl bg-sky-500 text-slate-950 font-extrabold text-sm sm:text-base transition'
+        : 'px-4 py-2.5 rounded-2xl glass-card text-slate-200 font-bold text-sm sm:text-base transition';
+
+      document.getElementById('subTabMistakesBtn').className = !isChron
+        ? 'px-4 py-2.5 rounded-2xl bg-rose-500 text-white font-extrabold text-sm sm:text-base transition'
+        : 'px-4 py-2.5 rounded-2xl glass-card text-slate-200 font-bold text-sm sm:text-base transition';
+
+      if (!isChron) renderMistakesList();
+    }
+
+    function toggleHideDatesMode() {
+      hideDatesMode = !hideDatesMode;
+      document.getElementById('toggleHideDatesBtn').textContent = hideDatesMode
+        ? '👁️ Жылдарды қайта көрсету'
+        : '🙈 Жылдарды жасыру (Өзіңді тексер)';
+      renderChronologyTable('');
+    }
+
+    function renderChronologyTable(query) {
+      const q = (query || '').trim().toLowerCase();
+      const allDates = [];
+      NODES.forEach(n => {
+        n.dates.forEach(d => {
+          allDates.push({ year: d.year, event: d.event, era: n.eraLabel, nodeId: n.id });
+        });
+      });
+
+      const filtered = allDates.filter(d =>
+        d.year.toLowerCase().includes(q) || d.event.toLowerCase().includes(q) || d.era.toLowerCase().includes(q)
+      );
+
+      document.getElementById('chronologyList').innerHTML = filtered.map((d, idx) => `
+        <div class="glass-card p-4 rounded-2xl flex items-center justify-between gap-3">
+          <div class="space-y-1">
+            <span class="text-[11px] font-bold text-sky-400">${d.era}</span>
+            <div class="text-sm sm:text-base font-bold text-white">${d.event}</div>
+          </div>
+          <button onclick="this.textContent='${d.year}'" class="px-3.5 py-2 rounded-xl bg-amber-400/15 border border-amber-400/35 text-amber-300 font-black text-xs sm:text-sm whitespace-nowrap">
+            ${hideDatesMode ? '❓ Көру' : d.year}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function recordMistake(qObj) {
+      if (!appState.mistakes.some(m => m.id === qObj.id)) {
+        appState.mistakes.push({
+          id: qObj.id,
+          q: qObj.q,
+          correctText: qObj.opts[qObj.ans],
+          exp: qObj.exp
+        });
+        saveState();
+      }
+    }
+
+    function renderMistakesList() {
+      const box = document.getElementById('mistakesListContainer');
+      if (appState.mistakes.length === 0) {
+        box.innerHTML = `<div class="glass-card p-8 rounded-2xl text-center text-slate-400">🎉 Қазірше қате сұрақтар жоқ! Квиз тапсырып, біліміңді сына.</div>`;
+        return;
+      }
+      box.innerHTML = appState.mistakes.map(m => `
+        <div class="glass-card p-5 rounded-2xl border border-rose-500/25 space-y-2">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-extrabold text-white text-base sm:text-lg">${m.q}</h3>
+            <button onclick="removeMistake(${m.id})" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-bold whitespace-nowrap">
+              ✅ Түсіндім
+            </button>
+          </div>
+          <div class="text-sm font-bold text-emerald-400">Дұрыс жауабы: ${m.correctText}</div>
+          <p class="text-xs sm:text-sm text-slate-300">${m.exp}</p>
+        </div>
+      `).join('');
+    }
+
+    function removeMistake(id) {
+      appState.mistakes = appState.mistakes.filter(m => m.id !== id);
+      saveState();
+      renderMistakesList();
+    }
+
+    function clearAllMistakes() {
+      appState.mistakes = [];
+      saveState();
+      renderMistakesList();
+    }
+
+    // ---------------------------------------------------------
+    // 16. ALCHEMY INVENTION LAB
+    // ---------------------------------------------------------
+    let slotA = null;
+    let slotB = null;
+
+    function renderAlchemyUI() {
+      const inv = document.getElementById('alchemyInventory');
+      inv.innerHTML = appState.discoveredElements.map(id => {
+        const el = ALCHEMY_ELEMENTS[id];
+        if (!el) return '';
+        return `
+          <button onclick="pickAlchemyElement('${el.id}')" class="p-3 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-sky-400 flex items-center gap-2.5 text-left transition">
+            <span class="text-2xl">${el.icon}</span>
+            <span class="text-xs sm:text-sm font-bold text-white leading-tight">${el.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      const log = document.getElementById('alchemyLogList');
+      log.innerHTML = [...appState.discoveredElements].reverse().map(id => {
+        const el = ALCHEMY_ELEMENTS[id];
+        return `
+          <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
+            <div class="font-bold text-white">${el.icon} ${el.name}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${el.desc}</div>
+          </div>
+        `;
+      }).join('');
+
+      updateSlotBox('slotA', slotA, '1-элемент');
+      updateSlotBox('slotB', slotB, '2-элемент');
+    }
+
+    function updateSlotBox(domId, elId, placeholder) {
+      const box = document.getElementById(domId);
+      if (elId && ALCHEMY_ELEMENTS[elId]) {
+        const el = ALCHEMY_ELEMENTS[elId];
+        box.innerHTML = `<span class="text-3xl">${el.icon}</span><span class="text-xs font-extrabold text-white mt-1">${el.name}</span>`;
+        box.className = 'w-28 h-28 rounded-2xl bg-sky-500/15 border-2 border-sky-400 flex flex-col items-center justify-center p-2 transition';
+      } else {
+        box.innerHTML = `<span class="text-2xl text-slate-600">+</span><span class="text-xs text-slate-500 mt-1">${placeholder}</span>`;
+        box.className = 'w-28 h-28 rounded-2xl bg-slate-900/90 border-2 border-dashed border-slate-700 hover:border-sky-400 flex flex-col items-center justify-center p-2 transition';
+      }
+    }
+
+    function pickAlchemyElement(id) {
+      if (!slotA) {
+        slotA = id;
+      } else if (!slotB) {
+        slotB = id;
+      } else {
+        slotA = id;
+        slotB = null;
+      }
+      renderAlchemyUI();
+    }
+
+    function clearSlot(which) {
+      if (which === 'A') slotA = null;
+      if (which === 'B') slotB = null;
+      renderAlchemyUI();
+    }
+
+    function combineElements() {
+      const msg = document.getElementById('alchemyMessage');
+      if (!slotA || !slotB) {
+        msg.innerHTML = `<span class="text-amber-300 font-bold">⚠️ Реакторға 2 элементті де салыңыз!</span>`;
+        return;
+      }
+
+      const match = ALCHEMY_RECIPES.find(r =>
+        (r.a === slotA && r.b === slotB) || (r.a === slotB && r.b === slotA)
+      );
+
+      if (match) {
+        const resEl = ALCHEMY_ELEMENTS[match.result];
+        const isNew = !appState.discoveredElements.includes(resEl.id);
+        if (isNew) {
+          appState.discoveredElements.push(resEl.id);
+          saveState();
+          playSoftChime(660);
+          msg.innerHTML = `<span class="text-emerald-300 font-extrabold">🎉 ЖАҢА АШЫЛУ: ${resEl.icon} ${resEl.name}! ${resEl.desc}</span>`;
+        } else {
+          msg.innerHTML = `<span class="text-sky-300 font-bold">ℹ️ Бұл элемент бұрын ашылған: ${resEl.icon} ${resEl.name}</span>`;
+        }
+      } else {
+        msg.innerHTML = `<span class="text-rose-300 font-semibold">❌ Бұл екеуінен жаңа өнертабыс шықпады. Басқа жұпты байқап көр!</span>`;
+      }
+
+      slotA = null;
+      slotB = null;
+      renderAlchemyUI();
+    }
+
+    function showAlchemyHint() {
+      const nextRecipe = ALCHEMY_RECIPES.find(r =>
+        appState.discoveredElements.includes(r.a) &&
+        appState.discoveredElements.includes(r.b) &&
+        !appState.discoveredElements.includes(r.result)
+      );
+      const msg = document.getElementById('alchemyMessage');
+      if (nextRecipe) {
+        msg.innerHTML = `<span class="text-purple-300 font-bold">💡 Кеңес: ${nextRecipe.hint}</span>`;
+      } else {
+        msg.innerHTML = `<span class="text-emerald-300 font-bold">🏆 Құттықтаймыз! Барлық 20 өнертабыс ашылды!</span>`;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 17. INITIALIZATION ON WINDOW LOAD
+    // ---------------------------------------------------------
+    window.addEventListener('resize', resizeCanvas);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateDashboardUI();
+      renderDyk();
+      renderGoldenFacts();
+      initHomeBlitz();
+      renderQuizChaptersGrid();
+      initBgStars();
+      resizeCanvas();
+      resetMapCamera();
+      requestAnimationFrame(renderConstellationLoop);
+    });
+  </script>
+</body>
+</html>
